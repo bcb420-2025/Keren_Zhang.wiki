@@ -50,7 +50,7 @@ risserlin/bcb420-base-image   winter2025-arm64   9d0df3b4524a   5 days ago   5.5
 </pre>
 
 === New Image ===
-==== Existing Image as Base ====
+==== 1. Existing Image as Base ====
 To create a new Docker image based on the existing risserlin/bcb420-base-image:winter2025-arm64 image, a Dockerfile is used to define the new image's configuration.
 <pre>
 (base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ touch Dockerfile
@@ -61,10 +61,16 @@ Using the correct image name and image tag:
 FROM risserlin/bcb420-base-image:winter2025-arm64
 </pre>
 
-==== Add Additional Libraries ====
+==== 2. Add Additional Libraries ====
 To add additional R libraries such as DESeq2, pheatmap, and enrichplot to the Docker image:
 <pre>
 RUN R -e "install.packages(c('BiocManager'), repos='http://cran.us.r-project.org')" && \
     R -e "BiocManager::install(c('DESeq2', 'pheatmap', 'enrichplot'))"
 </pre>
 
+==== 3. Create a Container ====
+Before the container could be create, the new image has to be built from the Dockerfile: 
+
+<code> docker build -t bcb420-image . </code>
+
+A custom tag should be following the <code> -t </code> and the <code> . </code> suggests that the Dockerfile should be looked for in the current directory. Tag should be in lowercase. 
