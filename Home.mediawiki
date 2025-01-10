@@ -1,6 +1,6 @@
 This will be the BCB420 course journal for Keren Zhang.
-= Plagiarism =
-= Self Intro =
+== Plagiarism ==
+== Self Intro ==
 Name: Keren Zhang
 
 Program: Bioinformatics and Computational Biology + CS 
@@ -9,7 +9,7 @@ Year: 5th year ASIP
 
 Email: [mailto:keren.zhang@utoronto.ca Send Email]
 
-= Journal Entries =
+== Journal Entries ==
 [https://github.com/bcb420-2025/Keren_Zhang/wiki/Journal-1:-Account-Setup Journal 1: Account Setup]
 
 
