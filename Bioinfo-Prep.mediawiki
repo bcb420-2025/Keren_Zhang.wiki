@@ -1,0 +1,88 @@
+= Task 1 =
+=== 1. Access the Student Wiki===
+[https://github.com/bcb420-2025/Student-wiki/wiki/BCB420--2025-Student-Wiki '''Student Wiki''']
+
+=== 2. Log in ===
+Log in and navigate to your user page. (Your user page is linked to your name that appears at the top of every Wikipage once you are logged in.)
+
+[https://github.com/bcb420-2025/Keren_Zhang '''Keren's Page''']
+
+=== 3. Create / Edit Page ===
+Create / edit the page, try out and experiment with the Wikitext syntax that this unit covers as you read about the different elements.
+* Click on the “Edit”
+* Preview before saving
+* Repeat
+
+=== 4. Learn Mediawiki Syntax ===
+==== Basic Text Formatting ====
+* '''Bold Text''': <code>'''Bold Text'''</code>
+* ''Italic Text'': <code>''Italic Text''</code>
+* <u>Underlined Text</u>: <code><u>Underlined Text</u></code>
+* <s>Strikethrough</s>: <code><s>Strikethrough</s></code>
+
+==== Headings ====
+* = Heading 1 =
+* == Heading 2 ==
+* === Heading 3 ===
+* ==== Heading 4 ==== 
+
+==== Links ====
+* '''Internal links''' (to another page on the same wiki): <code>[[Page Title]]</code> or <code>[[Page Title|Link Text]]</code>
+* '''External links''': <code>[http://www.example.com]</code> or <code>[http://www.example.com Link Text]</code>
+
+==== Lists ====
+* '''Bullet list''': 
+<pre>
+* Item 1
+* Item 2
+** Subitem 1
+** Subitem 2
+</pre>
+* '''Numbered list''':
+<pre>
+# Item 1
+# Item 2
+## Subitem 1
+## Subitem 2
+</pre>
+
+==== Images ====
+* To add an image:
+<pre>[[File:Example.jpg]]</pre>
+* To include specific options such as size or caption:
+<pre>[[File:Example.jpg|thumb|right|200px|Caption text]]</pre>
+
+==== Tables ====
+{| class="wikitable"
+|-
+! Header 1
+! Header 2
+! Header 3
+|-
+| Row 1, Cell 1
+| Row 1, Cell 2
+| Row 1, Cell 3
+|-
+| Row 2, Cell 1
+| Row 2, Cell 2
+| Row 2, Cell 3
+|}
+<pre>
+{| class="wikitable"
+|-
+! Header 1
+! Header 2
+! Header 3
+|-
+| Row 1, Cell 1
+| Row 1, Cell 2
+| Row 1, Cell 3
+|-
+| Row 2, Cell 1
+| Row 2, Cell 2
+| Row 2, Cell 3
+|}
+</pre>
+
+= Task 2 =
+
