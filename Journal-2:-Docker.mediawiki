@@ -68,9 +68,22 @@ RUN R -e "install.packages(c('BiocManager'), repos='http://cran.us.r-project.org
     R -e "BiocManager::install(c('DESeq2', 'pheatmap', 'enrichplot'))"
 </pre>
 
-==== 3. Create a Container ====
+==== 3. Create Container ====
 Before the container could be create, the new image has to be built from the Dockerfile: 
 
-<code> docker build -t bcb420-image . </code>
+<code> docker build -t bcb420:version-1 . </code>
 
-A custom tag should be following the <code> -t </code> and the <code> . </code> suggests that the Dockerfile should be looked for in the current directory. Tag should be in lowercase. 
+A custom tag should be following the <code> -t </code> in the format <code>repository_name:tage_name</code> and the <code> . </code> suggests that the Dockerfile should be looked for in the current directory. Tag should be in lowercase. 
+
+''' ''Issue Encountered:'' ''' One problem that I had was that the images takes a very very long time to build. To fix issues, the Dockerfile is changed so that BioManager is only installed when necessary. 
+
+![image](https://github.com/user-attachments/assets/b0db69da-2cf1-46cb-ad3e-ada99159fc42)
+
+Next, the image is ran using the following command:
+
+<pre>
+docker run -e PASSWORD=changeit \
+  -v "$(pwd)":/home/rstudio/projects \
+  -p 8787:8787 \
+  bcb420:version-1
+</pre>
