@@ -56,6 +56,11 @@ To create a new Docker image based on the existing risserlin/bcb420-base-image:w
 (base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ touch Dockerfile
 </pre>
 
+Using the correct image name and image tag: 
+<pre>
+FROM risserlin/bcb420-base-image:winter2025-arm64
+</pre>
+
 ==== Add Additional Libraries ====
 To add additional R libraries such as DESeq2, pheatmap, and enrichplot to the Docker image:
 <pre>
