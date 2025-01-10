@@ -1,9 +1,15 @@
 == Tasks == 
-
+Date: Jan 7th, 2025
+==== Instructions ====
 # Submit issue in the Student Wiki repo - issues. with your github name ( You will not be able to do the following until you have been added to the bcb420 repository so please do not submit your issue last minute )
 # Set up your Student Wiki Page in the repo that you get added to.
 # Start your course journal on your repo wiki.
-# Add links to your wiki and repo to the main Student Wiki pageLinks to an external site.
+# Add links to your wiki and repo to the main Student Wiki page.
 # Download and install Docker
 # Create a new image and container from the bcb420 Dockerfile - see - https://hub.docker.com/repository/docker/risserlin/bcb420-base-image
 # Document your progress as a new entry in your journal
+
+==== Completion ====
+For '''Tasks 1 - 4''', please see [https://github.com/bcb420-2025/Keren_Zhang/wiki/Bioinfo-Prep#task-1 Task 1] in the [https://github.com/bcb420-2025/Keren_Zhang/wiki/Bioinfo-Prep Bioinfo Prep] page. 
+
+For '''Task 5 - 7''', please see the Journal Entry [https://github.com/bcb420-2025/Keren_Zhang/wiki/Journal-2:-Docker Journal 2: Docker]. 
