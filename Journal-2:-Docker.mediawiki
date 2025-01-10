@@ -87,3 +87,29 @@ docker run -e PASSWORD=changeit \
   -p 8787:8787 \
   bcb420:version-1
 </pre>
+
+Example Output:
+<pre>
+kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker run -e PASSWORD=changeit \
+  -v "$(pwd)":/home/rstudio/projects \
+  -p 8787:8787 \
+  bcb420:version-1
+WARNING: The requested image's platform (linux/arm64) does not match the detected host platform (linux/amd64/v3) and no specific platform was requested
+[s6-init] making user provided files available at /var/run/s6/etc...exited 0.
+[s6-init] ensuring user provided files have correct perms...exited 0.
+[fix-attrs.d] applying ownership & permissions fixes...
+[fix-attrs.d] done.
+[cont-init.d] executing container initialization scripts...
+[cont-init.d] 01_set_env: executing... 
+skipping /var/run/s6/container_environment/HOME
+skipping /var/run/s6/container_environment/PASSWORD
+skipping /var/run/s6/container_environment/RSTUDIO_VERSION
+[cont-init.d] 01_set_env: exited 0.
+[cont-init.d] 02_userconf: executing... 
+[cont-init.d] 02_userconf: exited 0.
+[cont-init.d] done.
+[services.d] starting services
+[services.d] done.
+</pre>
+
+![image](https://github.com/user-attachments/assets/53df46d9-6d85-4cd4-a849-e254dd3b6273)
