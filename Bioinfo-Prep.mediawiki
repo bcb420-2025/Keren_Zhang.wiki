@@ -85,4 +85,11 @@ Create / edit the page, try out and experiment with the Wikitext syntax that thi
 </pre>
 
 = Task 2 =
+=== Self Intro ===
+Name: Keren Zhang
 
+Program: Bioinformatics and Computational Biology + CS 
+
+Year: 5th year ASIP
+
+Email: [mailto:keren.zhang@utoronto.ca Send Email]
