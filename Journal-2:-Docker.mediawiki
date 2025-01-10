@@ -5,5 +5,22 @@ The latest version of Docker is downloaded from [https://www.docker.com/products
 * Docker Version: <code>Docker Desktop 4.37.1</code>
 * Logged in using GitHub account
 
-== Docker Image Creation ==
+== Image Creation ==
+=== Folder Setup ===
+Windows Subsystem for Linux is used in the Virtual Studio Code IDE. 
+
+Local Folder Location: <code>/mnt/c/Users/Keren/BCB420-2025/BCB420 </code>
+
+Created Docker file as <code>Dockerfile</code>
+
+Commands Used:
+<pre>
+PS C:\Users\Keren\BCB420-2025> wsl
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025$ mkdir BCB420
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025$ cd BCB420/
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ git init
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ git pull git@github.com:bcb420-2025/Keren_Zhang.git
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ touch Dockerfile
+</pre>
+
 === Pulling ===
