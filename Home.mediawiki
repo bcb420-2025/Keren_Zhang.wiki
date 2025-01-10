@@ -1,8 +1,15 @@
 This will be the BCB420 course journal for Keren Zhang.
-__TOC__
+= Plagiarism =
 = Self Intro =
+Name: Keren Zhang
 
+Program: Bioinformatics and Computational Biology + CS 
 
-- [Journal 1: Account Setup](https://github.com/bcb420-2025/Keren_Zhang/wiki/Journal-1:-Account-Setup)
+Year: 5th year ASIP
+
+Email: [mailto:keren.zhang@utoronto.ca Send Email]
+
+= Journal Entries =
+[https://github.com/bcb420-2025/Keren_Zhang/wiki/Journal-1:-Account-Setup Journal 1: Account Setup]
 
 
