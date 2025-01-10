@@ -24,3 +24,28 @@ PS C:\Users\Keren\BCB420-2025> wsl
 </pre>
 
 === Pulling ===
+To Pull the base Docker image:
+<pre> docker pull risserlin/bcb420-base-image:winter2025-arm64 </pre>
+
+To check that the image is successfully pulled: 
+<pre> docker images</pre>
+
+Example Output: 
+<pre>
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker pull risserlin/bcb420-base-image:winter2025-arm64
+winter2025-arm64: Pulling from risserlin/bcb420-base-image
+9b10a938e284: Pulling fs layer                                                                                                                                                                                                                                                                                                                                                     
+9ee6bfe58775: Waiting                                                                                                                                                                                                                                                                                                                                                                                    
+36b2aee4e980: Waiting                                                                                                                                                                                          
+ae7ddf798c0e: Pull complete
+...
+
+30f52d7fbe0b: Pull complete
+Digest: sha256:0347c363dd3456af98ab7e115d2702b47c164b83e73f8e1543fd1354cd3dbd5a
+Status: Downloaded newer image for risserlin/bcb420-base-image:winter2025-arm64
+docker.io/risserlin/bcb420-base-image:winter2025-arm64
+
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker images
+REPOSITORY                    TAG                IMAGE ID       CREATED      SIZE
+risserlin/bcb420-base-image   winter2025-arm64   9d0df3b4524a   5 days ago   5.54GB
+</pre>
