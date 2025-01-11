@@ -129,4 +129,11 @@ To access the Rstudio instance on port '''8787''':
 * Password (as specified in command): <code>changeit</code>
 <img src="https://github.com/user-attachments/assets/887014e0-7f91-4d26-aa13-bd2f7b03e38d" alt="RStudio Instance">
 
-==== 4. RNotebook ====
+==== 4. Basic RNotebook ====
+'''Task'''
+Use your image to create a basic RNotebook that does the following-
+* create a 5 by 10 matrix of random integers
+* define column names as cond1, cond2, cond3, cond4, cond5, ctrl1, ctrl2, ctrl3, ctrl4, ctrl5
+* define row names as gene1, gene2, gene3 ...
+* Compute the fold change for each gene.
+<img src="https://github.com/user-attachments/assets/cc1df910-16c9-44c1-9ad7-d0921a614dd6", alt="RScript">
