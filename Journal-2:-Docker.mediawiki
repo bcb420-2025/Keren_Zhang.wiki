@@ -24,41 +24,40 @@ PS C:\Users\Keren\BCB420-2025> wsl
 
 === Pulling ===
 To Pull the base Docker image:
-<pre> docker pull risserlin/bcb420-base-image:winter2025-arm64 </pre>
+<pre> docker pull risserlin/bcb420-base-image:winter2025 </pre>
 
 To check that the image is successfully pulled: 
 <pre> docker images</pre>
 
 Example Output: 
 <pre>
-(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker pull risserlin/bcb420-base-image:winter2025-arm64
-winter2025-arm64: Pulling from risserlin/bcb420-base-image
-9b10a938e284: Pulling fs layer                                                                                                                                                                                                                                                                                                                                                     
-9ee6bfe58775: Waiting                                                                                                                                                                                                                                                                                                                                                                                    
-36b2aee4e980: Waiting                                                                                                                                                                                          
-ae7ddf798c0e: Pull complete
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker pull risserlin/bcb420-base-image:winter2025
+winter2025: Pulling from risserlin/bcb420-base-image
+7646c8da3324: Pulling fs layer                                                                                                                                                                                                                                                                                                                                                             
+a2977a275248: Waiting                                                                                                                                                                                          
+aae3293b611a: Pull complete
 ...
-
-30f52d7fbe0b: Pull complete
-Digest: sha256:0347c363dd3456af98ab7e115d2702b47c164b83e73f8e1543fd1354cd3dbd5a
-Status: Downloaded newer image for risserlin/bcb420-base-image:winter2025-arm64
-docker.io/risserlin/bcb420-base-image:winter2025-arm64
+43a8ac060eec: Pull complete
+31ed7f2693d1: Pull complete
+Digest: sha256:cb5f184853b527301cf8313ca26bdfe9d5e0d7a31c2c77d1ff936595a0972aca
+Status: Downloaded newer image for risserlin/bcb420-base-image:winter2025
+docker.io/risserlin/bcb420-base-image:winter2025
 
 (base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker images
-REPOSITORY                    TAG                IMAGE ID       CREATED      SIZE
-risserlin/bcb420-base-image   winter2025-arm64   9d0df3b4524a   5 days ago   5.54GB
+REPOSITORY                    TAG                IMAGE ID       CREATED       SIZE
+risserlin/bcb420-base-image   winter2025         c8fdefabc4d7   11 days ago   5.49GB
 </pre>
 
 === New Image ===
 ==== 1. Existing Image as Base ====
-To create a new Docker image based on the existing risserlin/bcb420-base-image:winter2025-arm64 image, a Dockerfile is used to define the new image's configuration.
+To create a new Docker image based on the existing risserlin/bcb420-base-image:winter2025 image, a Dockerfile is used to define the new image's configuration.
 <pre>
 (base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ touch Dockerfile
 </pre>
 
 Using the correct image name and image tag: 
 <pre>
-FROM risserlin/bcb420-base-image:winter2025-arm64
+FROM risserlin/bcb420-base-image:winter2025
 </pre>
 
 ==== 2. Add Additional Libraries ====
@@ -73,11 +72,18 @@ Before the container could be create, the new image has to be built from the Doc
 
 <code> docker build -t bcb420:version-1 . </code>
 
+<pre>
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker images
+REPOSITORY                    TAG                IMAGE ID       CREATED         SIZE
+bcb420                        version-1          9347b5fae332   6 seconds ago   5.49GB
+</pre>
+
 A custom tag should be following the <code> -t </code> in the format <code>repository_name:tage_name</code> and the <code> . </code> suggests that the Dockerfile should be looked for in the current directory. Tag should be in lowercase. 
 
 ''' ''Issue Encountered:'' ''' One problem that I had was that the images takes a very very long time to build. To fix issues, the Dockerfile is changed so that BioManager is only installed when necessary. 
 
-![image](https://github.com/user-attachments/assets/b0db69da-2cf1-46cb-ad3e-ada99159fc42)
+[[Image:screenshot.png|link=https://github.com/user-attachments/assets/717cbf4a-fee9-4edd-a3d9-761b2f26da3a]]
+
 
 Next, the image is ran using the following command:
 
@@ -90,17 +96,16 @@ docker run -e PASSWORD=changeit \
 
 Example Output:
 <pre>
-kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker run -e PASSWORD=changeit \
+(base) kk@LAPTOP-0MVV563P:/mnt/c/Users/Keren/BCB420-2025/BCB420$ docker run -e PASSWORD=changeit \
   -v "$(pwd)":/home/rstudio/projects \
   -p 8787:8787 \
   bcb420:version-1
-WARNING: The requested image's platform (linux/arm64) does not match the detected host platform (linux/amd64/v3) and no specific platform was requested
 [s6-init] making user provided files available at /var/run/s6/etc...exited 0.
 [s6-init] ensuring user provided files have correct perms...exited 0.
 [fix-attrs.d] applying ownership & permissions fixes...
 [fix-attrs.d] done.
 [cont-init.d] executing container initialization scripts...
-[cont-init.d] 01_set_env: executing... 
+[cont-init.d] 01_set_env: executing...
 skipping /var/run/s6/container_environment/HOME
 skipping /var/run/s6/container_environment/PASSWORD
 skipping /var/run/s6/container_environment/RSTUDIO_VERSION
@@ -112,4 +117,5 @@ skipping /var/run/s6/container_environment/RSTUDIO_VERSION
 [services.d] done.
 </pre>
 
-![image](https://github.com/user-attachments/assets/53df46d9-6d85-4cd4-a849-e254dd3b6273)
+![image](https://github.com/user-attachments/assets/d3b41a80-8873-45ba-8d2d-eccfe6b5b122)
+
