@@ -136,4 +136,5 @@ Use your image to create a basic RNotebook that does the following-
 * define column names as cond1, cond2, cond3, cond4, cond5, ctrl1, ctrl2, ctrl3, ctrl4, ctrl5
 * define row names as gene1, gene2, gene3 ...
 * Compute the fold change for each gene.
-<img src="https://github.com/user-attachments/assets/cc1df910-16c9-44c1-9ad7-d0921a614dd6", alt="RScript">
+
+<img src="https://github.com/user-attachments/assets/c87caef8-3fd0-4604-b78a-1df1af6632ca", alt="RScript">
