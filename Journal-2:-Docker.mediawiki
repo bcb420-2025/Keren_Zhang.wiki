@@ -119,3 +119,6 @@ skipping /var/run/s6/container_environment/RSTUDIO_VERSION
 
 ![image](https://github.com/user-attachments/assets/d3b41a80-8873-45ba-8d2d-eccfe6b5b122)
 
+To access the Rstudio instance on port '''8787''': 
+Username: <code>rstudio</code>
+Password (as specified in command): <code>changeit</code>
