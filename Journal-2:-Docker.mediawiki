@@ -117,8 +117,12 @@ skipping /var/run/s6/container_environment/RSTUDIO_VERSION
 [services.d] done.
 </pre>
 
-![image](https://github.com/user-attachments/assets/d3b41a80-8873-45ba-8d2d-eccfe6b5b122)
+[[File:https://github.com/user-attachments/assets/d3b41a80-8873-45ba-8d2d-eccfe6b5b122]]
 
 To access the Rstudio instance on port '''8787''': 
-Username: <code>rstudio</code>
-Password (as specified in command): <code>changeit</code>
+* Open up a Browser, like Google Chrome
+* Go to: <code>http://localhost:8787/</code>
+* Username: <code>rstudio</code>
+* Password (as specified in command): <code>changeit</code>
+![image](https://github.com/user-attachments/assets/887014e0-7f91-4d26-aa13-bd2f7b03e38d)
+
