@@ -1,19 +1,20 @@
-= Task 1 =
-=== 1. Access the Student Wiki===
+= Chapter 1 =
+== Task 1 ==
+=== 1.1 Access the Student Wiki===
 [https://github.com/bcb420-2025/Student-wiki/wiki/BCB420--2025-Student-Wiki '''Student Wiki''']
 
-=== 2. Log in ===
+=== 1.2 Log in ===
 Log in and navigate to your user page. (Your user page is linked to your name that appears at the top of every Wikipage once you are logged in.)
 
 [https://github.com/bcb420-2025/Keren_Zhang '''Keren's Page''']
 
-=== 3. Create / Edit Page ===
+=== 1.3 Create / Edit Page ===
 Create / edit the page, try out and experiment with the Wikitext syntax that this unit covers as you read about the different elements.
 * Click on the “Edit”
 * Preview before saving
 * Repeat
 
-=== 4. Learn Mediawiki Syntax ===
+=== 1.4 Learn Mediawiki Syntax ===
 ==== Basic Text Formatting ====
 * '''Bold Text''': <code>'''Bold Text'''</code>
 * ''Italic Text'': <code>''Italic Text''</code>
@@ -84,7 +85,8 @@ Create / edit the page, try out and experiment with the Wikitext syntax that thi
 |}
 </pre>
 
-= Task 2 =
+= Chapter 2 =
+== Task 2 ==
 === Self Intro ===
 Name: Keren Zhang
 
@@ -96,3 +98,43 @@ Email: [mailto:keren.zhang@utoronto.ca Send Email]
 
 [[Category: BCB420_2025]]
  {{CC-BY}}
+
+= Chapter 3 =
+'''3.1  Header / Numbering'''
+* Use unique section numbers for stable referencing.
+* Employ a decimal numbering system (e.g., 1, 1.1, 1.2, 2, 3) for easy additions.
+* Consider prefixing numbers for different subprojects.
+
+'''3.2  Objective'''
+* State the objective briefly, outlining the goal of the activity.
+
+'''3.3  Estimate Duration'''
+* Record estimated and actual time taken for tasks.
+* Document start and end dates.
+
+'''3.4  What to Document'''
+* Document procedures and results concisely but with enough detail for reproducibility.
+* Include only relevant data and results to keep notes functional.
+
+'''3.5  Conclusions'''
+* Conclude based on analysis of results.
+* Interpret data in the context of the set objective.
+'''3.6  Outlook for Next Tasks'''
+* Note subsequent steps and link to related entries for easy navigation.
+'''3.7  Cross References'''
+* Use cross-references and HTML anchors to link related information within and across documents.
+'''3.8  Media'''
+* Use appropriate file types and compression for images.
+* Prepare and upload images with consideration to relevance and copyright rules.
+* Adjust image dimensions and resolution based on usage (screen or print).
+'''3.9  Code Markup'''
+* Use syntax highlighting for code (GeSHi extension for Wiki).
+'''3.10  Wiki Text Template'''
+''Example Wiki Journal'': [https://bcb420-2025.github.io/General_course_prep/journal.html Template]
+
+=Chapter 4=
+An "insights" page alongside other coursework to document key insights and personal learning experiences should be maintained to on the significance of the course material for both the field and ourselves.
+
+== Task 3 ==
+=== Insights! Page===
+* [https://bcb420-2025.github.io/General_course_prep/journal.html Insights!]
