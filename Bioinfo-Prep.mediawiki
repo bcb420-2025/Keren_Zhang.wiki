@@ -136,5 +136,6 @@ Email: [mailto:keren.zhang@utoronto.ca Send Email]
 An "insights" page alongside other coursework to document key insights and personal learning experiences should be maintained to on the significance of the course material for both the field and ourselves.
 
 == Task 3 ==
-=== Insights! Page===
-* [https://bcb420-2025.github.io/General_course_prep/journal.html Insights!]
+=== "Insights!" Page===
+* [https://github.com/bcb420-2025/Keren_Zhang/wiki/Insights! Insights!]
+
