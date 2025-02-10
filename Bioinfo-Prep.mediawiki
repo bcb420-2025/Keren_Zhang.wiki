@@ -140,3 +140,48 @@ An "insights" page alongside other coursework to document key insights and perso
 * [https://github.com/bcb420-2025/Keren_Zhang/wiki/Insights! Insights!]
 
 =Chapter 5=
+'''5.1 Abstract'''
+* Full Disclosure Policy requires proper attribution for all non-original ideas.
+
+'''5.2 Plagiarism'''
+* Stress on the importance of attribution to uphold the value of information in academia.
+* Emphasize ethical standards and consequences of plagiarism.
+
+'''How to Reference'''
+* Suggest contextualizing attributions with specific phrases.
+* Provide guidance on where to place citations in different types of work (e.g., R code, Wiki pages).
+* Outline the use of APA citation format for this course.
+
+'''5.4 When and What to Reference'''
+* Discuss what constitutes “common knowledge” and what requires citation.
+* List examples of code and scenarios that must be referenced.
+
+'''5.5 Reusing Previous Material'''
+* Prohibit the academic credit for the same material submitted in different assessments or courses.
+* Encourage citing one’s own previous work if reused.
+
+'''5.6 “Adjusting” Results'''
+* Warn against altering code output to fit expectations.
+* Highlight the seriousness of academic misconduct termed as “concoction.”
+
+== Task 4 ==
+Model of the following three types of references:
+===Procedure===
+'''A procedure in the methods section of a journal article, as you would cite it in a technical report:'''
+
+As described by Smith et al. (2020), the extraction procedure was adapted to increase the yield of the sample. For further details, see Smith, J., Doe, J., & Roe, S. (2020). Advanced Methods for DNA Extraction. Journal of Genetic Research, 56(4), 234-245. DOI: 10.1234/jgr.2020.5678.
+
+===Code===
+'''A piece of code you found in a StackOverflow article, as you would put it as a comment into computer code:'''
+
+<code>
+# This function implementation for sorting a list was adapted from a StackOverflow post by user123 on February 20, 2021.
+# Source: https://stackoverflow.com/questions/1234567/sorting-algorithm-example
+def sort_list(my_list):
+    return sorted(my_list)
+</code>
+
+===Journal===
+'''Some contents from a classmate’s journal that you incorporate into your own journal.'''
+
+In this section of the analysis, I have extended the discussion on gene expression normalization techniques, originally inspired by the insights from my classmate, XX X, in her course journal (X, XX., Course Journal, Week 3, "Normalization Techniques in Gene Expression Analysis").
