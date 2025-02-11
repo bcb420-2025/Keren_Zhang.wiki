@@ -16,6 +16,7 @@ __TOC__
 <br></br>
 ==Search Parameters==
 The topic that I am interested in is cancer, specifically, Non-small cell lung cancer (NSCLC). There are multiple different types of NSCLC, but I decided to focus on Lung Adenocarcinoma. Using suggestion from the lecture, I searched the Gene Expression Omnibus (GEO) for related datasets with the following  search details: 
+
 <code>
 (("adenocarcinoma of lung"[MeSH Terms] OR Lung Adenocarcinoma[All Fields]) AND ("rna"[MeSH Terms] OR RNA[All Fields])) AND ("Homo sapiens"[Organism] AND "Expression profiling by high throughput sequencing"[Filter] AND "published last year"[Filter] AND "TXT"[Supplementary Files])
 </code>
