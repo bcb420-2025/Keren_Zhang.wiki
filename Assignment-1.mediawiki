@@ -50,3 +50,20 @@ To keep the environment consistent and reproducible, I added the following line 
 <code>
 RUN R -e 'BiocManager::install("GEOquery")'
 </code>
+
+I then rebuilt the docker image using the following command:
+
+<code>
+docker build -t bcb420:version-2 . 
+</code>
+
+<img src="https://github.com/user-attachments/assets/c55c584e-2496-4782-8002-5defef08d453" alt=Docker update>
+
+When trying to run the docker image with <pre><code>docker run -e PASSWORD=changeit   -v "$(pwd)":/home/rstudio/projects   -p 8787:8787   bcb420:version-2</code></pre>, I encountered the following issue related to the port already being used: 
+<img src="https://github.com/user-attachments/assets/eb4c8f31-78b9-4173-8215-5019992b12cc" alt=Error Message>
+
+I had to check docker processes with <code> docker ps</code> and manually stop the previous container with <code>docker stop <CONTAINER ID> </code>
+
+<img src="https://github.com/user-attachments/assets/0daed439-84d6-4ac6-915e-eb98bfc386ff">
+
+Then the problem is fixed
