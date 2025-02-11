@@ -185,3 +185,12 @@ def sort_list(my_list):
 '''Some contents from a classmate’s journal that you incorporate into your own journal.'''
 
 In this section of the analysis, I have extended the discussion on gene expression normalization techniques, originally inspired by the insights from my classmate, XX X, in her course journal (X, XX., Course Journal, Week 3, "Normalization Techniques in Gene Expression Analysis").
+
+=Chapter 6=
+The importance of backups. 
+
+== Task 5 ==
+* My hard-drive is backed-up onto OneDrive and my portable hard-drive. 
+
+== Task 6 ==
+Since I have a Windows computer signed-in with my UofT account, I chose to backup onto the UofT OneDrive that permits 1TB storage for all students. 
