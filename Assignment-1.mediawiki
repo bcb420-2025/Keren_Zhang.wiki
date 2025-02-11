@@ -5,7 +5,7 @@ __TOC__
 ==Selection Criteria==
 * Must be RNASeq data
 * Must be associated with a publication
-* Must be able to eb retrieved computationally
+* Must be able to be retrieved computationally
 * Must have good coverage
 * Must not be older than ten years (quality!)
 * Must have sufficient numbers of replicates
@@ -29,4 +29,18 @@ There were 3 dataset that I was interested in:
 <br> </br>
 
 ''' ''Accession GSE287504:'' ''' Although it is a very interesting study that involves bulk RNA sequencing of sorted B cells from primary lung cancer, it unfortunately does not have a related publication. Thus, it has to be passed. 
-''' ''Accession GSE270310:'' ''' 
+
+''' ''Accession GSE270310:'' ''' This study was listed in the search results, but it is not really related to lung cancer. 
+
+''' ''Accession GSE276387:'' ''' This study is selected as the final dataset as it successfully meets the above criteria, with the following characteristics:
+* Is RNASeq data and contains raw counts
+* Is associated with a [https://pmc.ncbi.nlm.nih.gov/articles/PMC11513837/#_ad93_ publication] 
+* Raw Counts could be manually downloaded from GEO or retrieved using R package
+* Has good coverage, as describe in "RNA-seq and data analysis" in the Methods section
+* Less than 10 years old: published Oct, 2024
+* Contains 17 Patient Derived Organoid samples, 5 Metastasis Derived Organoid samples, and 4 Human Tumor Samples. 
+* Maps to unique human gene identifiers 
+* Is homo sapiens
+* Expression profiling by high throughput sequencing (Illumina HiSeq 2500, Illumina NovaSeq 6000)
+* Models Lung Adenocarcinoma Metastases, as per my interest
+
