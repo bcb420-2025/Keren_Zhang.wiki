@@ -1,7 +1,5 @@
-
-__TOC__
-== Data Selection==
-===Selection Criteria===
+## Data Selection 
+### Selection Criteria
 * Must be RNASeq data
 * Must be associated with a publication
 * Must be able to be retrieved computationally
@@ -12,15 +10,15 @@ __TOC__
 * Contains at least 2 classes, or conditions to enable differential expression calculation
 * Must be mapped to unique human gene identifiers
 
-<br></br>
-===Search Parameters===
+
+### Search Parameters 
 The topic that I am interested in is cancer, specifically, Non-small cell lung cancer (NSCLC). There are multiple different types of NSCLC, but I decided to focus on Lung Adenocarcinoma. Using suggestion from the lecture, I searched the Gene Expression Omnibus (GEO) for related datasets with the following  search details: 
 
 <code>
 (("adenocarcinoma of lung"[MeSH Terms] OR Lung Adenocarcinoma[All Fields]) AND ("rna"[MeSH Terms] OR RNA[All Fields])) AND ("Homo sapiens"[Organism] AND "Expression profiling by high throughput sequencing"[Filter] AND "published last year"[Filter] AND "TXT"[Supplementary Files])
 </code>
 
-===Chosen Dataset===
+### Chosen Dataset 
 There were 3 dataset that I was interested in: 
 * [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287504 GSE287504]
 * [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE270310 GSE270310]
@@ -28,11 +26,11 @@ There were 3 dataset that I was interested in:
 
 <br> </br>
 
-''' ''Accession GSE287504:'' ''' Although it is a very interesting study that involves bulk RNA sequencing of sorted B cells from primary lung cancer, it unfortunately does not have a related publication. Thus, it has to be passed. 
+**Accession GSE287504:** Although it is a very interesting study that involves bulk RNA sequencing of sorted B cells from primary lung cancer, it unfortunately does not have a related publication. Thus, it has to be passed. 
 
-''' ''Accession GSE270310:'' ''' This study was listed in the search results, but it is not really related to lung cancer. 
+**Accession GSE270310:** This study was listed in the search results, but it is not really related to lung cancer. 
 
-''' ''Accession GSE276387:'' ''' This study is selected as the final dataset as it successfully meets the above criteria, with the following characteristics:
+**Accession GSE276387:** This study is selected as the final dataset as it successfully meets the above criteria, with the following characteristics:
 * Is RNASeq data and contains raw counts
 * Is associated with a [https://pmc.ncbi.nlm.nih.gov/articles/PMC11513837/#_ad93_ publication] 
 * Raw Counts could be manually downloaded from GEO or retrieved using R package
@@ -44,7 +42,7 @@ There were 3 dataset that I was interested in:
 * Expression profiling by high throughput sequencing (Illumina HiSeq 2500, Illumina NovaSeq 6000)
 * Models Lung Adenocarcinoma Metastases, as per my interest
 
-==Docker Modification==
+## Docker Modification
 To keep the environment consistent and reproducible, I added the following line the to Dockerfile to install the GEOQuery package. 
 
 <code>
@@ -66,4 +64,24 @@ I had to check docker processes with <code> docker ps</code> and manually stop t
 
 <img src="https://github.com/user-attachments/assets/0daed439-84d6-4ac6-915e-eb98bfc386ff">
 
-Then the problem is fixed
+Then the problem is fixed.
+
+## Data Import
+<pre>
+library(GEOquery)
+
+data_set_geoid <- "GSE276387" 
+
+# Obtain Data from GEO
+gse <- getGEO(data_set_geoid ,GSEMatrix=FALSE)
+
+#Sumamry of Dataset
+gse@header$summary
+
+</pre>
+
+## Data Assessment
+## Data Mapping
+## Data Import
+## Data Cleaning
+### Outliers Removal
