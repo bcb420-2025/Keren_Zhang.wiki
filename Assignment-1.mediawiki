@@ -28,3 +28,5 @@ There were 3 dataset that I was interested in:
 
 <br> </br>
 
+''' ''Accession GSE287504:'' ''' Although it is a very interesting study that involves bulk RNA sequencing of sorted B cells from primary lung cancer, it unfortunately does not have a related publication. Thus, it has to be passed. 
+''' ''Accession GSE270310:'' ''' 
