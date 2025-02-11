@@ -88,8 +88,6 @@ A custom tag should be following the <code> -t </code> in the format <code>repos
 Next, the image is ran using the following command:
 
 <code>
-
-
 docker run -e PASSWORD=changeit \
   -v "$(pwd)":/home/rstudio/projects \
   -p 8787:8787 \
