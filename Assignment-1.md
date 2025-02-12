@@ -1,3 +1,24 @@
+## Table of Contents
+- [Data Selection](#data-selection)
+  - [Selection Criteria](#selection-criteria)
+  - [Search Parameters](#search-parameters)
+  - [Chosen Dataset](#chosen-dataset)
+- [Docker Modification](#docker-modification)
+- [Data Import](#data-import)
+  - [Download](#download)
+  - [Platforms Information](#platforms-information)
+  - [Supplementary File](#supplementary-file)
+- [Data Assessment](#data-assessment)
+  - [Read RNA-seq Data](#read-rna-seq-data)
+  - [Additional Information](#additional-information)
+- [Data Mapping](#data-mapping)
+- [Data Cleaning](#data-cleaning)
+- [Data Normalization](#data-normalization)
+  - [Visualizing Distribution](#visualizing-distribution)
+  - [After Outlier Removal](#after-outlier-removal)
+  - [After TMM Method Using edgeR](#after-tmm-method-using-edger)
+- [Discussion](#discussion)
+
 ## Data Selection 
 ### Selection Criteria
 * Must be RNASeq data
@@ -360,12 +381,40 @@ ggplot(outlier_analysis, aes(x = Sample, y = Outlier_Percent, fill = Outlier_Per
 #### Visualizing Distribution
 
 **After Outlier Removal:**
+
 ![image](https://github.com/user-attachments/assets/72d16309-4468-4472-9254-71eec0f0dd0c)
 
 ![image](https://github.com/user-attachments/assets/4e7b0bba-d009-45de-a398-331a515c230b)
 
 
 **After TMM method Using edgeR**
+```
+# Extracting the group information for cell type from luad_data_numeric
+groups <- as.factor(ifelse(grepl("LUAD", colnames(luad_data_numeric)), "LUAD",
+                  ifelse(grepl("^PDO[0-9]+$", colnames(luad_data_numeric)), "PDO",
+                         ifelse(grepl("PDO", colnames(luad_data_numeric)), "PDO_MDO", NA))))
+
+
+# Create DGEList from your data matrix
+dge <- DGEList(counts = luad_data_numeric, group=groups)
+
+# Filter out lowly expressed genes
+keep <- filterByExpr(dge)
+dge <- dge[keep,]
+
+# Calculate normalization factors
+dge <- calcNormFactors(dge, method = "TMM")
+
+# Calculate raw CPM
+cpm_data <- cpm(dge)
+
+
+# Viewing the first few rows of the normalized data
+head(cpm_data)
+
+# Adding 1 to the counts to avoid log of zero if not already done
+normalized_luad_log2 <- log2(cpm_data + 1)
+```
 ![image](https://github.com/user-attachments/assets/7e6826e8-01b8-4520-ad8f-74357595b8cc)
 
 ![image](https://github.com/user-attachments/assets/d1a773e3-9f64-4754-bd62-b09f82b9e1f1)
