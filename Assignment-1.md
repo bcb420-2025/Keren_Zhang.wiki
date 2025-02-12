@@ -1,22 +1,11 @@
 ## Table of Contents
 - [Data Selection](#data-selection)
-  - [Selection Criteria](#selection-criteria)
-  - [Search Parameters](#search-parameters)
-  - [Chosen Dataset](#chosen-dataset)
 - [Docker Modification](#docker-modification)
 - [Data Import](#data-import)
-  - [Download](#download)
-  - [Platforms Information](#platforms-information)
-  - [Supplementary File](#supplementary-file)
 - [Data Assessment](#data-assessment)
-  - [Read RNA-seq Data](#read-rna-seq-data)
-  - [Additional Information](#additional-information)
 - [Data Mapping](#data-mapping)
 - [Data Cleaning](#data-cleaning)
 - [Data Normalization](#data-normalization)
-  - [Visualizing Distribution](#visualizing-distribution)
-  - [After Outlier Removal](#after-outlier-removal)
-  - [After TMM Method Using edgeR](#after-tmm-method-using-edger)
 - [Discussion](#discussion)
 
 ## Data Selection 
