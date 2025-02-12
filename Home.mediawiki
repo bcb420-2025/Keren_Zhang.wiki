@@ -11,7 +11,7 @@ Year: 5th year ASIP
 Email: [mailto:keren.zhang@utoronto.ca Send Email]
 
 ==Assignments==
-[Assignment 1]
+[https://github.com/bcb420-2025/Keren_Zhang/wiki/Assignment-1 Assignment 1]
 == Journal Entries ==
 [https://github.com/bcb420-2025/Keren_Zhang/wiki/Journal-1:-Account-Setup Journal 1: Account Setup]
 
