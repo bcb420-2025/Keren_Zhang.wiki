@@ -1,4 +1,5 @@
-= Chapter 1 =
+__TOC__
+= Chapter 1: Student Wiki =
 == Task 1 ==
 === 1.1 Access the Student Wiki===
 [https://github.com/bcb420-2025/Student-wiki/wiki/BCB420--2025-Student-Wiki '''Student Wiki''']
@@ -49,7 +50,7 @@ Create / edit the page, try out and experiment with the Wikitext syntax that thi
 
 ==== Images ====
 * To add an image:
-<pre>[[File:Example.jpg]]</pre>
+<pre><img src="source.com" alt="testfile creation"></pre>
 * To include specific options such as size or caption:
 <pre>[[File:Example.jpg|thumb|right|200px|Caption text]]</pre>
 
@@ -85,7 +86,7 @@ Create / edit the page, try out and experiment with the Wikitext syntax that thi
 |}
 </pre>
 
-= Chapter 2 =
+= Chapter 2: Wiki Editting=
 == Task 2 ==
 === Self Intro ===
 Name: Keren Zhang
@@ -99,7 +100,7 @@ Email: [mailto:keren.zhang@utoronto.ca Send Email]
 [[Category: BCB420_2025]]
  {{CC-BY}}
 
-= Chapter 3 =
+= Chapter 3: Course Journal=
 '''3.1  Header / Numbering'''
 * Use unique section numbers for stable referencing.
 * Employ a decimal numbering system (e.g., 1, 1.1, 1.2, 2, 3) for easy additions.
@@ -132,14 +133,14 @@ Email: [mailto:keren.zhang@utoronto.ca Send Email]
 '''3.10  Wiki Text Template'''
 ''Example Wiki Journal'': [https://bcb420-2025.github.io/General_course_prep/journal.html Template]
 
-=Chapter 4=
+=Chapter 4: Insights!=
 An "insights" page alongside other coursework to document key insights and personal learning experiences should be maintained to on the significance of the course material for both the field and ourselves.
 
 == Task 3 ==
 === "Insights!" Page===
 * [https://github.com/bcb420-2025/Keren_Zhang/wiki/Insights! Insights!]
 
-=Chapter 5=
+=Chapter 5: Plagiarism=
 '''5.1 Abstract'''
 * Full Disclosure Policy requires proper attribution for all non-original ideas.
 
@@ -186,7 +187,7 @@ def sort_list(my_list):
 
 In this section of the analysis, I have extended the discussion on gene expression normalization techniques, originally inspired by the insights from my classmate, XX X, in her course journal (X, XX., Course Journal, Week 3, "Normalization Techniques in Gene Expression Analysis").
 
-=Chapter 6=
+=Chapter 6: Data Backup=
 The importance of backups. 
 
 == Task 5 ==
@@ -194,3 +195,171 @@ The importance of backups.
 
 == Task 6 ==
 Since I have a Windows computer signed-in with my UofT account, I chose to backup onto the UofT OneDrive that permits 1TB storage for all students. 
+
+'''1. Create a test file:'''
+
+<img src="https://github.com/user-attachments/assets/1251d6de-eb39-45ff-8b1f-451ec7f437ce" alt="testfile creation">
+
+
+
+'''2. Backup computer.'''
+
+
+
+'''3. Delete  test file:'''
+
+<img src="https://github.com/user-attachments/assets/fa885502-c184-49d2-b34a-d4493be22d21" alt="testfile deletion">
+
+
+
+'''4. Recreate the file:'''
+
+<img src="https://github.com/user-attachments/assets/9b1d01ce-ac72-4364-a49e-86426eeb7e5d" alt="retrieve backup">
+
+=Chapter 7: Netiquette=
+'''7.1 Overview'''
+
+* '''7.1.1 Abstract:'''
+** Netiquette is a set of rules for proper behavior and communication on the Internet.
+** It covers communication channels like email, forums, and mailing lists.
+
+* '''7.1.2 Objectives:'''
+** Understand basic rules for effective and professional communication on the Internet.
+** Apply these rules in mailing lists and internet forums.
+
+* '''7.1.3 Outcomes:'''
+** Consistently apply netiquette rules throughout the course.
+** Identify outdated rules and suggest updates.
+
+* '''7.1.4 Deliverables:'''
+** Estimate and track time spent on this unit.
+** Document progress and insights in a course journal.
+** Discuss and propose updates to netiquette rules.
+
+'''7.2 Be kind'''
+* Emphasizes the importance of kindness in all interactions.
+
+'''7.3 Pay attention who you reply to'''
+* Consider whether to reply to the entire list or an individual.
+
+'''7.4 Use informative subject lines'''
+* Encourages specific and informative subject lines for clarity and ease of retrieval.
+
+'''7.5 Don’t hijack threads'''
+* Start a new thread for new questions to avoid confusion and keep discussions relevant.
+
+'''7.6 Follow the discussion'''
+* Keep up with the ongoing discussions to avoid redundancy in questions.
+
+'''7.7 Describe problems clearly'''
+* Provide detailed descriptions of issues to facilitate accurate help and solutions.
+
+'''7.8 Avoid screenshots'''
+* Favor text descriptions over screenshots to aid in analysis and problem-solving.
+
+'''7.9 Show us that you’ve done your homework'''
+* Demonstrate effort and thoroughness in your queries to garner better help and responses.
+
+'''7.10 Use mixed case and write full words'''
+* Avoid all caps and overly casual text; proper casing and spelling are more professional.
+
+'''7.11 Don’t Troll'''
+* Avoid trolling, stalking, or impersonating, which are against university conduct codes.
+
+'''7.12 No need to directly address someone'''
+* Use the mailing list for its intended purpose—broad communication, without direct addresses.
+
+'''7.13 Resolve when done'''
+* Share outcomes of discussions to aid future queries and respect those who provided help.
+
+'''7.14 Self-evaluation'''
+* Reflect on personal communication practices and improvements.
+
+'''7.15 Further reading, links and resources'''
+* Provides resources for further understanding of netiquette and effective online communication.
+
+=Chapter 8: Technical Questions=
+== Task 7 ==
+=== R Posting Guide===
+* '''Be Considerate of Others' Time:''' Recognize that contributors to the R community are volunteers. Frame questions clearly and concisely to respect their time and effort.
+* '''Good Manners Matter:''' Cultural differences in communication styles are common; tolerance is key. Direct responses like "read the manual" may be appropriate, and personal attacks are never acceptable.
+* '''Choose the Right List for Your Question:''' Use R-help for general R questions, R-devel for development-related topics, R-package-devel for package development issues, and Bioconductor for bioinformatics-related inquiries.
+* '''Prepare Before Posting:''' Conduct thorough research before asking questions. Use resources like R help files, RSiteSearch, and FAQs to try to find answers yourself.
+* '''Provide Clear Technical Details:''' Include relevant technical information such as error messages, R session info, and any pertinent code snippets to facilitate accurate and helpful responses.
+* Be Clear and Specific: Use informative subject lines, avoid HTML and binary attachments, and ensure the subject matter of your post is focused and well-explained.
+* '''Respond Appropriately to Posts:''' Reply thoughtfully to both the individual and the list to aid in archiving and discussion continuity.
+* '''Handle Bugs and Surprises Carefully:''' Clearly describe unexpected behaviors or potential bugs, and check if an issue persists in the latest version of R before reporting it.
+* '''Follow Posting Etiquette:''' Avoid common mistakes like vague subject lines or failing to provide essential version and platform details.
+
+===Minimal, Reproducible Example===
+* '''Minimal:''' Simplify your code to the bare essentials required to replicate the issue, ensuring it still demonstrates the problem.
+Complete: Include all necessary components in your example so others can reproduce the problem without needing any additional information.
+* '''Reproducible:''' Verify that your code snippet consistently replicates the reported issue before sharing it, and describe the expected versus actual outcomes.
+* '''Code Clarity:''' Maintain readability and clarity in your example with proper formatting, using spaces for indentation to ensure it displays correctly across platforms like Stack Overflow.
+* '''Avoid Images:''' Use text for code snippets instead of images to allow others to easily copy and test the code.
+* '''Test Thoroughly:''' Ensure there are no unrelated issues that could distract from the main problem, and double-check your example to confirm it still exhibits the problem after any modifications.
+
+===How To Ask Questions The Smart Way===
+* '''Research First:''' Before asking a question, exhaust all available resources like manuals, FAQs, and search engines to find the answer yourself.
+* '''Ask Smart Questions:''' Ensure your questions are clear, specific, and show that you have made an effort to solve the issue on your own. This approach increases your chances of getting a useful response.
+* '''Be Respectful and Considerate:''' Recognize that responders are volunteers. Being polite and appreciative of their time helps foster a positive interaction.
+* '''Provide Necessary Details:''' Include relevant and concise information about your problem, such as error messages, system specs, and what you have tried so far.
+* '''Follow Community Guidelines:''' Choose the appropriate forum for your questions, follow the etiquette for posting, and respect the norms and culture of the community.
+* '''Be Patient and Open to Learning:''' Be open to feedback and prepared to learn, not just from direct answers but also from the guidance on how to find solutions and improve your technical skills.
+
+=Chapter 9: Information Sources=
+==Task 8==
+===Bioinfo Concepts===
+* '''Molecular Biology as an Information Science:'''
+** Molecular biology integrates deeply with information science, emphasizing the flow from DNA to structures influencing evolution.
+** Highlights the effectiveness of abstract models in explaining essential life processes like self-organization and evolution.
+
+* '''Challenges of Bioinformatics:'''
+** The genomic era shows a complex relationship between biological molecules and information.
+** Access to genome sequences exists, yet predicting higher biological organization from DNA alone remains challenging due to incomplete information across levels.
+
+* '''Dynamic Nature of Scientific Knowledge:'''
+** Bioinformatics knowledge is highly dynamic, requiring ongoing learning and adaptation.
+
+* '''Bioinformatics Practices and Paradigms:'''
+** Bioinformatics spans from managing vast biological databases to developing models for understanding biological systems.
+** Emphasizes the necessity of innovative analysis to transform data into useful biological insights alongside effective data management.
+
+* '''Role of Computational Biology:'''
+** Beyond data management, bioinformatics is also a tool for deeper biological study, referred to as "Computational Biology."
+** Involves modeling and abstraction to interpret complex biological data and make precise predictions within fundamental principles.
+
+===Bioinfo Sources===
+* '''Bioinformatics Information Sources:'''
+** Overview of accessible resources for understanding current concepts and practices in bioinformatics.
+
+* '''Google Search:'''
+** Highlighted as a powerful tool for uncovering a vast array of quality information on bioinformatics topics.
+
+* '''Wikipedia:'''
+** Often a top search result and a starting point for information, but requires critical reading to assess the reliability of articles.
+
+* '''Bioinformatics Portals:'''
+** Specific portals, like the Canadian Bioinformatics Workshops, provide valuable, up-to-date educational resources and curated lists.
+
+* '''Professional Organizations:'''
+** The International Society for Computational Biology (ISCB) hosts significant events like ISMB, the world's largest bioinformatics conference.
+
+* '''Academic Journals:'''
+** Subscribing to journals, particularly Nucleic Acids Research, is advised for staying current with special annual issues on bioinformatics databases and web services.
+
+==Task 9==
+* [https://academic.oup.com/nar?login=false NAR]
+* Interesting Database: [http://dog10k.kiz.ac.cn/ Dog omics]
+
+==Task 10==
+Visit each of the forums below and find (at least) one item that interests you.
+* [https://www.biostars.org/p/415455/ BioStars]
+* [https://www.reddit.com/r/bioinformatics/comments/184dppz/ai_advancements_in_cancer_detection_and_prevention/ bioinformatics “subreddit”]
+* [https://stat.ethz.ch/mailman/listinfo/r-help R Help]
+* [https://stackoverflow.com/questions/79350916/reading-c-style-date-and-time-from-a-binary-file-using-r Stack Overflow: R-related questions]
+* [https://www.youtube.com/user/bioconductor BioConductor Support: for all questions about the BioConductor Project]
+* [https://stats.stackexchange.com/questions/660527/primary-outcomes-in-a-non-inferiority-clinical-trial Cross Validated: statistics related questions on Stack-exchange]
+
+
+
