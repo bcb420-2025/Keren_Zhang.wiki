@@ -42,6 +42,7 @@ The TCGA data, including the Pan-Cancer Atlas, is not hosted on an FTP site for 
   * For downloading large datasets, the GDC Data Transfer Tool could be used. It is designed to support high-volume data transfer, providing a more efficient way to download data than a web browser.
 * [GDC APIs](https://docs.gdc.cancer.gov/API/Release_Notes/API_Release_Notes/)
   * For programmatic access, GDC provides APIs (Application Programming Interfaces) that allow researchers to query and download data based on specific parameters and needs.
+![image](https://github.com/user-attachments/assets/910610e6-f1a6-460b-bfea-541ad70f2261)
 
 ### 5. How is the data formatted and released? Does it exist in some sort of standard file format?
 The data from the Pan-Cancer Atlas is available in standard bioinformatics file formats, including raw sequencing data (BAM), variant data (VCF), gene expression (TXT, CSV), protein expression data, and images (SVS for slide images), etc. 
