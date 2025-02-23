@@ -36,13 +36,14 @@ Since TCGA has officially concluded, the Pan-Cancer Atlas itself is a static sou
 
 ### 4. Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
 The TCGA data, including the Pan-Cancer Atlas, is not hosted on an FTP site for direct download due to the size and complexity of the data, as well as the need for controlled access to sensitive patient information. Instead, the data is available through the Genomic Data Commons (GDC) Data Portal.
+![image](https://github.com/user-attachments/assets/910610e6-f1a6-460b-bfea-541ad70f2261)
 * [Genomic Data Commons (GDC)](https://portal.gdc.cancer.gov/) Portal:
   * data can be accessed via the GDC Portal, which provides user-friendly access to both open and controlled data. The portal offers tools for searching, viewing, and downloading the comprehensive datasets collected by TCGA.
 * [GDC Data Transfer Tool](https://docs.gdc.cancer.gov/Data_Transfer_Tool/Users_Guide/Getting_Started/)
   * For downloading large datasets, the GDC Data Transfer Tool could be used. It is designed to support high-volume data transfer, providing a more efficient way to download data than a web browser.
 * [GDC APIs](https://docs.gdc.cancer.gov/API/Release_Notes/API_Release_Notes/)
   * For programmatic access, GDC provides APIs (Application Programming Interfaces) that allow researchers to query and download data based on specific parameters and needs.
-![image](https://github.com/user-attachments/assets/910610e6-f1a6-460b-bfea-541ad70f2261)
+
 
 ### 5. How is the data formatted and released? Does it exist in some sort of standard file format?
 The data from the Pan-Cancer Atlas is available in standard bioinformatics file formats, including raw sequencing data (BAM), variant data (VCF), gene expression (TXT, CSV), protein expression data, and images (SVS for slide images), etc. 
