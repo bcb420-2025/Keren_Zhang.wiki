@@ -57,7 +57,7 @@ Perform gene-set enrichment analysis using g:Profiler with specific pathway data
 ## Exercise 2 - G:Profiler with custom GMT
 Perform a pathway enrichment analysis using g:Profiler with a custom GMT file. This allows us to utilize alternate pathway data sources not available in g:Profiler's default settings.
 
-### Preparation
+### Setup
 - **Download necessary files**: Ensure you have downloaded and placed the `Pancancer_genelist.txt` and `Baderlab_genesets.gmt` (June 2024 update) into your project data folder.
 
 ### Instructions
