@@ -21,7 +21,8 @@
 - _**Term ID:**_ [WP:WP2328](https://biit.cs.ut.ee/gprofiler/convert?organism=hsapiens&query=WP:WP2328)
 - Padj = 2.815×10-22
 
-### 2. How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)
+### 2. How many genes are in each of the above genesets returned?
+**(hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)**
 **For GO:BP:** 2008 genes
 
 ![image](https://github.com/user-attachments/assets/222350d2-81d8-4896-ba70-6d9a61ea5762)
@@ -50,6 +51,7 @@ Yes that changed the results:
 ![image](https://github.com/user-attachments/assets/722d2903-7e13-4769-9be2-2405c5c735d8)
 
 ### 5. Which of the 4 ovarian cancer expression subtypes do you think this list represents?
+
 I think either the mesenchymal or immunoreactive subtypes, due to the notable presence of genes involved in cell-matrix interactions and immune responses, respectively.
 
 ### 6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?
