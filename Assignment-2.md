@@ -35,38 +35,145 @@ gse@header$summary
 - Determining the number of platforms associated with the dataset using `GPLList(gse)` and prints this information.
 - Retrieves the IDs of the first and second platforms and prints their titles, last update dates, and the organisms they are based on. 
 
-```
-# Check the number of platforms found
-number_of_platforms <- length(names(GPLList(gse)))
-print(paste("Number of platforms available:", number_of_platforms))
-
-# Retrieve first platform IDs (GPL) associated with the GSE
-gpl_1 <- names(GPLList(gse))[[1]]
-
-print("First Platform:")
-#Retrieve detailed information about the platform used in the GEO series
-gpl_1_info <- Meta(getGEO(gpl_1))
-
-gpl_1_info$title
-
-gpl_1_info$last_update_date
-
-gpl_1_info$organism
-
-
-# Retrieve second platform IDs (GPL) associated with the GSE
-gpl_2 <- names(GPLList(gse))[[2]]
-
-print("Second Platform:")
-#Retrieve detailed information about the platform used in the GEO series
-gpl_2_info <- Meta(getGEO(gpl_2))
-
-gpl_2_info$title
-
-gpl_2_info$last_update_date
-
-gpl_2_info$organism
-```
-
 ## Load Normalized Data
 
+```{r}
+normalized_luad_data <- read.csv("normalized_luad_log2.csv")
+```
+
+```{r}
+data_set_geoid <- "GSE276387" 
+```
+
+## Differential Gene Expression
+
+The normalized dataset includes 5 Patient Derived Organoid (PDO) samples, 5 Metastasis Derived Organoid (MDO) samples, and 4 Human Tumor samples. These sample types will serve as the primary factors in the DGE analysis due to their direct relevance and distinct biological origins.
+
+### Limma MDS
+
+As `Limma` has been updated to include improved tools for RNASeq data, it will be used to generate the Multi-Dimensional Scaling (MDS) plot for the normalized data.
+
+```{r}
+luad_matrix <- normalized_luad_data[, -1]
+
+rownames(luad_matrix) <- normalized_luad_data$X  # Since 'X' contains gene names or IDs
+colnames(luad_matrix) <- colnames(normalized_luad_data[, 2:ncol(normalized_luad_data)])
+
+
+limma::plotMDS(luad_matrix, labels=NULL, pch=1,
+               col = c("blue", 
+                       "purple", "green")[factor(sample_type_df$`Cell Type`)])
+title("Figure 1: MDS plot of different sample types of lung cancer")
+legend("topleft",
+       legend=levels(factor(sample_type_df$`Cell Type`)),
+       pch=c(1), col=c("blue", "purple", "green"),
+       title = "Sample Types", bty='n', cex=0.75)
+
+```
+
+![image](https://github.com/user-attachments/assets/75e2ab7c-047f-4099-bcf2-47c0958e400f)
+
+### Model Setup
+
+```{r}
+# Ensure that the factor is correctly ordered if necessary
+sample_type_df$`Cell Type` <- factor(sample_type_df$`Cell Type`, levels = c("Tumor", "MDO", "PDO"))
+
+# Create the model design matrix
+model_design <- model.matrix(~ sample_type_df$`Cell Type`)
+
+# Display the first few rows of the design matrix
+model_design[1:5,]
+```
+
+### DGE - EdgeR
+
+#### 1.1 Calculate p-values for each of the genes in your expression set.
+
+```{r}
+d = DGEList(counts=luad_matrix, group=sample_type_df$`Cell Type`)
+
+# Estimate Dispersion
+d <- estimateDisp(d, model_design)
+
+
+#fit the model
+
+fit <- glmQLFit(d, model_design)
+
+qlf.Tumor_vs_MDO <- glmQLFTest(fit, coef='sample_type_df$`Cell Type`MDO')
+
+qlf.Tumor_vs_PDO <- glmQLFTest(fit, coef='sample_type_df$`Cell Type`PDO')
+
+# kable(topTags(qlf.Tumor_vs_MDO), type="html",row.names = TRUE)
+
+```
+
+#### 1.2 How many genes were significantly differentially expressed?
+
+```{r}
+# For MDO vs. Tumor Comparison
+qlf_MDO_hits <- topTags(qlf.Tumor_vs_MDO, sort.by = "PValue",
+                  n = nrow(luad_matrix))
+
+DGE_MDO <- length(which(qlf_MDO_hits$table$PValue < 0.05))
+
+print(paste("# of significantly differentially expressed genes MDO vs. Tumor:", DGE_MDO))
+
+# For PDO vs. Tumor Comparison
+qlf_PDO_hits <- topTags(qlf.Tumor_vs_PDO, sort.by = "PValue",
+                  n = nrow(luad_matrix))
+
+DGE_PDO <- length(which(qlf_PDO_hits$table$PValue < 0.05))
+
+print(paste("# of significantly differentially expressed genes PDO vs. Tumor:", DGE_PDO))
+
+```
+
+-   For the comparison between Tumor and MDO (Metastasis-Derived Organoids), there are **332** genes that are significantly differentially expressed.
+
+-   For the comparison between Tumor and PDO (Patient-Derived Organoids), there are **631** genes that are significantly differentially expressed.
+
+The larger number of differentially expressed genes in the comparison between Tumor and PDO suggests that the gene expression profiles between these groups are more distinct than between Tumor and MDO. This could indicate that PDOs, which are derived from primary tumors, might retain more of the distinct cellular characteristics of the original tumor compared to MDOs, or it could reflect differences in how metastatic versus primary tumor environments affect cellular expression profiles.
+
+#### 1.3 What thresholds did you use and why
+
+In the differential expression analysis performed using `edgeR`, a quasi-likelihood model was employed to identify genes that are differentially expressed between different sample types. This type of model is particularly advantageous in RNA-seq data analysis due to its strength in handling overdispersed count data, which is common in sequencing experiments.
+
+A p-value threshold of 0.05 was applied. A p-value of 0.05 is widely recognized as a standard benchmark for identifying statistically significant results. It implies that there is only a 5% chance that the observed differences (or more extreme) would occur if there were no true differences (null hypothesis is true).
+
+#### 2.1 Multiple hypothesis testing - correct your p-values using a multiple hypothesis correction method. Which method did you use? And Why?
+
+The False Discovery Rate (FDR) built into `edgeR` is employed as the method for correcting p-values for multiple hypothesis testing. FDR is designed to control the expected proportion of incorrectly rejected null hypotheses (false discoveries). This is especially important in high-throughput data like RNA-seq, where conducting thousands of tests can lead to many false leads if only raw p-values are considered.
+
+`EdgeR` calculates the FDR using the `Benjamini-Hochberg` procedure by default when performing tests like `glmQLFTest`. This method is well-integrated into the output from `edgeR`, where the FDR values are directly provided alongside the p-values for each gene tested.
+
+#### 2.2 How many genes passed correction?
+
+```{r}
+length(which(qlf_MDO_hits$table$FDR < 0.05))
+
+length(which(qlf_PDO_hits$table$FDR < 0.05))
+```
+
+It appears that no genes passed the correction for false discovery rate (FDR) in both comparisons—Tumor vs. MDO (Metastasis-Derived Organoids) and Tumor vs. PDO (Patient-Derived Organoids).
+
+#### 3.1 Show the amount of differentially expressed genes using an MA Plot
+
+Since no genes has passed thre correction, the MA Plot is created using the pre-correction analysis.
+
+```{r}
+# For MDO vs. Tumor Comparison
+edgeR::maPlot(logAbundance=qlf_MDO_hits$table$logCPM, 
+              logFC=qlf_MDO_hits$table$logFC,
+              de.tags=which(qlf_MDO_hits$table$PValue < 0.05),
+              lowess=TRUE,
+              xlab="log(counts per million)",
+              ylab="log(fold-change)",
+              main="Figure 2: MA Plot of significantly differentially 
+              expressed genes (PValue < 0.05) for MDO vs Tumor")
+legend("topright", title="Significance",
+       legend=c("not significant",
+                "significant (PValue < 0.05)"),
+       col=c("black", "red"), pch=1, cex=0.8)
+```
