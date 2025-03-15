@@ -55,3 +55,5 @@ Yes that changed the results:
 I think either the mesenchymal or immunoreactive subtypes, due to the notable presence of genes involved in cell-matrix interactions and immune responses, respectively.
 
 ### 6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?
+
+TFEC, corresponding to the gene ID ENSG00000105967, did not return any associated pathways based on the specific search parameters set in our query. A comprehensive search using all available terms yielded results only under the microRNA data source, specifically identifying two microRNAs: ebv-miR-BART7-3p and hsa-miR-506-5p, without any direct links to TFEC.
