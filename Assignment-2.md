@@ -1,4 +1,3 @@
-# Assignment 2 - Differential Gene expression and Preliminary ORA
 ## Table of Contents
 - [Data Import](#data-import)
 - [Load Normalized Data](#load-normalized-data)
