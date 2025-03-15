@@ -90,25 +90,36 @@ model_design[1:5,]
 
 #### 1.1 Calculate p-values for each of the genes in your expression set.
 
-```{r}
-d = DGEList(counts=luad_matrix, group=sample_type_df$`Cell Type`)
+To evaluate the differential expression across different cell types in the lung adenocarcinoma dataset, we performed the following steps using the `edgeR` package in R:
 
-# Estimate Dispersion
-d <- estimateDisp(d, model_design)
+1. **Data Preparation**:
+   - Loaded count data into a `DGEList` object, specifying groups according to cell type (`Tumor`, `MDO`, `PDO`).
 
+    ```r
+    d = DGEList(counts=luad_matrix, group=sample_type_df$`Cell Type`)
+    ```
 
-#fit the model
+2. **Estimation of Dispersion**:
+   - Dispersion parameters were estimated to account for variability across samples not explained by the experimental design alone.
 
-fit <- glmQLFit(d, model_design)
+    ```r
+    d <- estimateDisp(d, model_design)
+    ```
 
-qlf.Tumor_vs_MDO <- glmQLFTest(fit, coef='sample_type_df$`Cell Type`MDO')
+3. **Model Fitting**:
+   - Fitted a generalized linear model to the data to assess differences in gene expression.
 
-qlf.Tumor_vs_PDO <- glmQLFTest(fit, coef='sample_type_df$`Cell Type`PDO')
+    ```r
+    fit <- glmQLFit(d, model_design)
+    ```
 
-# kable(topTags(qlf.Tumor_vs_MDO), type="html",row.names = TRUE)
+4. **Statistical Tests**:
+   - Conducted likelihood ratio tests comparing MDO and PDO groups to the Tumor group.
 
-```
-
+    ```r
+    qlf.Tumor_vs_MDO <- glmQLFTest(fit, coef='sample_type_df$`Cell Type`MDO')
+    qlf.Tumor_vs_PDO <- glmQLFTest(fit, coef='sample_type_df$`Cell Type`PDO')
+    ```
 #### 1.2 How many genes were significantly differentially expressed?
 
 ```{r}
@@ -129,13 +140,6 @@ DGE_PDO <- length(which(qlf_PDO_hits$table$PValue < 0.05))
 print(paste("# of significantly differentially expressed genes PDO vs. Tumor:", DGE_PDO))
 
 ```
-
--   For the comparison between Tumor and MDO (Metastasis-Derived Organoids), there are **332** genes that are significantly differentially expressed.
-
--   For the comparison between Tumor and PDO (Patient-Derived Organoids), there are **631** genes that are significantly differentially expressed.
-
-The larger number of differentially expressed genes in the comparison between Tumor and PDO suggests that the gene expression profiles between these groups are more distinct than between Tumor and MDO. This could indicate that PDOs, which are derived from primary tumors, might retain more of the distinct cellular characteristics of the original tumor compared to MDOs, or it could reflect differences in how metastatic versus primary tumor environments affect cellular expression profiles.
-
 #### 1.3 What thresholds did you use and why
 
 In the differential expression analysis performed using `edgeR`, a quasi-likelihood model was employed to identify genes that are differentially expressed between different sample types. This type of model is particularly advantageous in RNA-seq data analysis due to its strength in handling overdispersed count data, which is common in sequencing experiments.
@@ -177,3 +181,53 @@ legend("topright", title="Significance",
                 "significant (PValue < 0.05)"),
        col=c("black", "red"), pch=1, cex=0.8)
 ```
+![image](https://github.com/user-attachments/assets/3eaff6b1-8dcc-4168-be24-a7e0cd88ab82)
+
+
+I will not repeat the code here, but it is essentially the same thing for PDO:
+
+![image](https://github.com/user-attachments/assets/bb4a8f88-dba3-4def-ad7b-98510d0bab0f)
+
+**Figure 2** visualizes the differential expression analysis results for genes comparing Metastasis-Derived Organoids (MDO) to Tumor samples. In this plot, the log fold change (logFC) is plotted against the log counts per million (logCPM), providing a clear visualization of how gene expression varies between these two cell types. The red points indicate genes that are significantly differentially expressed with a p-value less than 0.05, highlighting those genes that stand out based on their expression changes, despite none passing the FDR correction for multiple testing. The inclusion of a LOWESS line (locally weighted scatterplot smoothing) helps to identify overall trends in the data, emphasizing systematic shifts in gene expression or potential biases.
+
+Similarly, the MA plot in **Figure 3** for the comparison between Patient-Derived Organoids (PDO) and Tumor samples illustrates the log fold changes versus logCPM. Here again, genes with p-values less than 0.05 are marked in red, indicating significant differential expression before correction for multiple comparisons.
+
+#### 3.2 Show the amount of differentially expressed genes using an Volcano Plot
+
+```{r}
+# Basic volcano plot setup
+plot(qlf_MDO_hits$table$logFC, -log10(qlf_MDO_hits$table$PValue),
+     main="Figure 4: Volcano Plot of Significantly Differentially 
+     Expressed Genes MDO vs Tumor",
+     xlab="Log(fold change)",
+     ylab="-log10(p-value)",
+     pch=20, col="grey")  # Start with all points in grey
+
+# Highlighting significantly differentially expressed genes by p-value
+points(qlf_MDO_hits$table$logFC[which(qlf_MDO_hits$table$PValue < 0.05)],
+       -log10(qlf_MDO_hits$table$PValue)[which(qlf_MDO_hits$table$PValue < 0.05)],
+       col="blue", pch=20)
+
+# Highlighting significantly differentially expressed genes by FDR
+points(qlf_MDO_hits$table$logFC[which(qlf_MDO_hits$table$FDR < 0.05)],
+       -log10(qlf_MDO_hits$table$PValue)[which(qlf_MDO_hits$table$FDR < 0.05)],
+       col="red", pch=20)
+
+# Adding a legend to the plot
+legend("topright", title="Significance",
+       legend=c("Not significant",
+                "Significant (PValue < 0.05)",
+                "Significant (FDR < 0.05)"),
+       col=c("grey", "blue", "red"), pch=20, cex=0.8)
+
+```
+
+![image](https://github.com/user-attachments/assets/c558f0c1-916e-4751-9bda-21edb90b875e)
+
+
+Likewise for PDO:
+
+![image](https://github.com/user-attachments/assets/a4762094-2c90-4dbf-9adc-b0fff041d8ea)
+
+
+As it could be observed from the volcano plot, there are no red points, which parallels the fact that there are no genes that passed the correction.
