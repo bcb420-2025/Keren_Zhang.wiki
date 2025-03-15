@@ -90,7 +90,7 @@ model_design[1:5,]
 
 #### 1.1 Calculate p-values for each of the genes in your expression set.
 
-To evaluate the differential expression across different cell types in the lung adenocarcinoma dataset, we performed the following steps using the `edgeR` package in R:
+To evaluate the differential expression across different cell types in the lung adenocarcinoma dataset, I performed the following steps using the `edgeR` package in R:
 
 1. **Data Preparation**:
    - Loaded count data into a `DGEList` object, specifying groups according to cell type (`Tumor`, `MDO`, `PDO`).
@@ -231,3 +231,66 @@ Likewise for PDO:
 
 
 As it could be observed from the volcano plot, there are no red points, which parallels the fact that there are no genes that passed the correction.
+
+#### 4.1 Visualize your top hits using a heatmap.
+
+```{r}
+tops <- rownames(qlf.Tumor_vs_MDO$table)[
+  qlf.Tumor_vs_MDO$table$PValue < 0.05]
+
+top_genes_MDO_matrix = t(scale(
+  t(luad_matrix[which(rownames(luad_matrix) %in% tops),]) ))
+
+
+if(min(top_genes_MDO_matrix) == 0){
+heatmap_col = colorRamp2(c( 0, max(top_genes_MDO_matrix)),
+c( "white", "red"))
+} else {
+heatmap_col = colorRamp2(c(min(top_genes_MDO_matrix), 0,
+max(top_genes_MDO_matrix)),
+c("blue", "white", "red"))
+}
+
+
+# annotations
+
+
+unique_celltype <- unique(sample_type_df$`Cell Type`)
+unique_celltypecolors <- rainbow(n = length(unique_celltype))
+names(unique_celltypecolors) <- unique_celltype
+
+
+unique_tissuetype <- unique(sample_type_df$`Tissue Type`)
+unique_tissuecolors <- rainbow(n = length(unique_tissuetype))
+names(unique_tissuecolors) <- unique_tissuetype
+
+
+ha_pat <- HeatmapAnnotation(df = data.frame(cell_type = sample_type_df$`Cell Type`, 
+                                            tissue_type = sample_type_df$`Tissue Type`),
+                                            col = list(cell_type = unique_celltypecolors, 
+                                                       tissue_type = unique_tissuecolors),
+                                            show_legend = TRUE)
+
+current_heatmap <- Heatmap(as.matrix(top_genes_MDO_matrix),
+                          top_annotation = ha_pat,
+                          cluster_rows = TRUE,
+                          cluster_columns = TRUE,
+                          show_row_dend = TRUE,
+                          show_column_dend = TRUE, 
+                          col=heatmap_col,
+                          show_column_names = FALSE,
+                          show_row_names = FALSE,
+                          show_heatmap_legend = TRUE,
+                          name="colour scale",
+                          column_title = ("Figure 6: Heatmap of top hits across different cell types"))
+current_heatmap
+```
+
+![image](https://github.com/user-attachments/assets/7b53f69d-544d-448b-b278-2504544c14e0)
+
+
+The heatmap was colored using a gradient that transitions from blue (representing lower expression levels) to white (median expression levels), and then to red (higher expression levels). This color scheme was chosen to intuitively display the range of expression levels, where drastic color changes correspond to significant differences in gene expression.
+
+Additionally, I annotated the heatmap with metadata on cell type and tissue type, providing further context to the expression data. Each cell type and tissue type was assigned a unique color, and these annotations were aligned with the corresponding columns in the heatmap. This allows for easy observation of patterns or clusters in gene expression relative to specific cell or tissue types, which could indicate shared biological functions or conditions influencing gene expression.
+
+The resulting heatmap, titled 'Figure 6: Heatmap of top hits across different cell types,' provides a comprehensive visual summary of the data, highlighting the gene expression variances across cell types and potentially pointing to biological mechanisms involved in tumor progression and metastasis. By clustering both the rows (genes) and columns (samples), the heatmap not only displays the gene expression but also suggests groups of genes or samples that behave similarly, which could be critical for identifying new targets for therapeutic intervention or for better understanding the molecular underpinnings of cancer metastasis."
