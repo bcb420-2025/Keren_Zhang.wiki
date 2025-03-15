@@ -294,3 +294,191 @@ The heatmap was colored using a gradient that transitions from blue (representin
 Additionally, I annotated the heatmap with metadata on cell type and tissue type, providing further context to the expression data. Each cell type and tissue type was assigned a unique color, and these annotations were aligned with the corresponding columns in the heatmap. This allows for easy observation of patterns or clusters in gene expression relative to specific cell or tissue types, which could indicate shared biological functions or conditions influencing gene expression.
 
 The resulting heatmap, titled 'Figure 6: Heatmap of top hits across different cell types,' provides a comprehensive visual summary of the data, highlighting the gene expression variances across cell types and potentially pointing to biological mechanisms involved in tumor progression and metastasis. By clustering both the rows (genes) and columns (samples), the heatmap not only displays the gene expression but also suggests groups of genes or samples that behave similarly, which could be critical for identifying new targets for therapeutic intervention or for better understanding the molecular underpinnings of cancer metastasis."
+
+#### 4.2 Do your conditions cluster together? Explain why or why not.
+
+Based on the heatmap provided in **Figure 6**, which displays gene expression patterns across different cell and tissue types, it is observable that conditions based on cell types (Tumor, MDO, and PDO) show specific clustering patterns, particularly with MDO and PDO often clustering together. This observation is further enhanced by including tissue type annotations, which offer deeper insights into the distribution and relationships of gene expression variations.
+
+For Cell Type Clustering, Metastasis-Derived Organoids (MDO) and Patient-Derived Organoids (PDO) often appear to cluster together. This might suggest that the gene expression profiles in organoids, regardless of their derivation from primary or metastatic sites, share similarities likely due to common in vitro culture conditions or inherent properties of organoid biology. Both MDOs and PDOs are grown under similar laboratory conditions, which may standardize certain aspects of their gene expression, aligning them more closely with each other than with their original tumor counterparts. Tumor samples sometimes form distinct clusters apart from MDOs and PDOs, indicating unique expression profiles that might be reflective of the more complex in vivo tumor microenvironment.
+
+## Thresholded over-representation analysis
+
+Task: With your significantly up-regulated and down-regulated set of genes run a thresholded gene set enrichment analysis
+
+```{r}
+# create non-thresholded gene sets
+MDO_nt_geneset <- qlf_MDO_hits$table
+MDO_nt_geneset[,"rank"] <- -log10(MDO_nt_geneset$PValue) * sign(MDO_nt_geneset$logFC)
+MDO_nt_geneset <- MDO_nt_geneset[order(MDO_nt_geneset$rank),]
+
+PDO_nt_geneset <- qlf_PDO_hits$table
+PDO_nt_geneset[,"rank"] <- -log10(PDO_nt_geneset$PValue) * sign(PDO_nt_geneset$logFC)
+PDO_nt_geneset <- PDO_nt_geneset[order(PDO_nt_geneset$rank),]
+```
+
+#### 1.1 Which method did you choose and why?
+
+g:Profiler will be used to run over-representation analysis as that is the method taught in class, and I had practiced this tool using instructions from the online tutorial.
+
+#### 2.1 What annotation data did you use and why?
+
+For the over-representation analysis (ORA) of gene sets, the annotation data sources chosen were "<GO:BP>" (Gene Ontology: Biological Process), "KEGG" (Kyoto Encyclopedia of Genes and Genomes), "REAC" (Reactome Pathways), and "WP" (WikiPathways).
+
+WP, <GO:BP>, and REAC were suggested in the tutorial. Using <GO:BP> helps identify specific biological processes that are enriched in the gene set, providing insights into the biological mechanisms potentially altered in the study's conditions. Reactome offers an in-depth look at various biological pathways, including more comprehensive coverage of pathway reactions and interactions than some other resources. WikiPathways allows for the integration of the most current and frequently updated pathway information, contributed by a global community of researchers.
+
+KEGG was added due to its excellence for understanding the complex interactions of pathways and how various genes contribute to specific metabolic and signaling pathways.
+
+#### 2.2 What version of the annotation are you using?
+
+```{r, echo=FALSE}
+version_info <- gprofiler2::get_version_info(organism = "hsapiens")
+gobp <- version_info$sources$`GO:BP`
+# KEGG Pathways
+kegg <- version_info$sources$KEGG
+
+# Reactome Pathways
+reactome <- version_info$sources$REAC
+
+# WikiPathways
+wikipathways <- version_info$sources$WP
+```
+
+The `g:Profiler` version used:
+
+-   `g:Profiler` version: **`r version_info$gprofiler_version`**
+-   `biomaRt` version: **`r version_info$biomart_version`**
+
+The annotation sources used in query:
+
+-   `GO:BP` version **`r gobp$version`**
+-   `REAC` version **`r version_info$sources$REAC$version`**
+-   `WP` version **`r version_info$sources$WP$version`**
+-   `KEGG` version **`r version_info$sources$KEGG$version`**
+
+#### 3.1 How many genesets were returned with what thresholds?
+
+#### 4.1 Run the analysis using the up-regulated set of genes, and the down-regulated set of genes separately. How do these results compare to using the whole list (i.e all differentially expressed genes together vs. the up-regulated and down regulated differentially expressed genes separately)?
+
+Question 3 and 4 will be performed together for better presentation and easier interpretation.
+
+For the MDO group:
+
+```{r}
+up_genes_MDO <- rownames(MDO_nt_geneset)[which(MDO_nt_geneset$PValue < 0.05
+                                    & MDO_nt_geneset$logFC > 0)]
+down_genes_MDO <- rownames(MDO_nt_geneset)[which(MDO_nt_geneset$PValue < 0.05
+                                      & MDO_nt_geneset$logFC < 0)]
+
+all_genes_MDO <- rownames(MDO_nt_geneset)[which(MDO_nt_geneset$PValue < 0.05)]
+```
+
+```{r}
+# Run ORA for up-regulated genes
+gost_up <- gprofiler2::gost(
+  query = up_genes_MDO,
+  organism = "hsapiens",
+  correction_method = "fdr",
+  exclude_iea = TRUE,
+  ordered_query = FALSE,
+  significant = FALSE,
+  sources = c("GO:BP", "KEGG", "REAC", "WP") 
+)
+
+# Run ORA for down-regulated genes
+gost_down <- gprofiler2::gost(
+  query = down_genes_MDO,
+  organism = "hsapiens",
+  correction_method = "fdr",
+  exclude_iea = TRUE,
+  ordered_query = FALSE,
+  significant = FALSE,
+  sources = c("GO:BP", "KEGG", "REAC", "WP")
+)
+
+# Run ORA for all genes
+gost_all <- gprofiler2::gost(
+  query = all_genes_MDO,
+  organism = "hsapiens",
+  correction_method = "fdr",
+  exclude_iea = TRUE,
+  ordered_query = FALSE,
+  significant = FALSE,
+  sources = c("GO:BP", "KEGG", "REAC", "WP")
+)
+```
+
+```{r, echo=FALSE}
+# Create a data frame summarizing the ORA results
+gost_summary <- data.frame(
+  Category = c("Upregulated Genes", "Downregulated Genes", "All Genes"),
+  Gene_Sets = c(nrow(gost_up$result), nrow(gost_down$result), nrow(gost_all$result))
+)
+
+knitr::kable(gost_summary, 
+             caption = "Table 1: Summary of Gene Set Enrichment Analysis Results for MDO",
+             align = 'c', 
+             col.names = c("Category", "Number of Gene Sets"))
+```
+
+![image](https://github.com/user-attachments/assets/9e73552b-fff2-4280-a54b-940bd0f17708)
+
+
+```{r}
+# Filter gene sets with a minimum of 5 genes and a maximum of 500 genes
+gost_up_filtered <- gost_up$result[gost_up$result$term_size >= 5 & gost_up$result$term_size <= 500, ]
+gost_down_filtered<- gost_down$result[gost_down$result$term_size >= 5 & gost_down$result$term_size <= 500, ]
+gost_all_filtered <- gost_all$result[gost_all$result$term_size >= 5 & gost_all$result$term_size <= 500, ]
+```
+
+```{r, echo=FALSE}
+# Create a data frame summarizing the ORA results
+gost_summary <- data.frame(
+  Category = c("Upregulated Genes", "Downregulated Genes", "All Genes"),
+  Gene_Sets = c(nrow(gost_up_filtered), nrow(gost_down_filtered), nrow(gost_all_filtered))
+)
+
+knitr::kable(gost_summary, 
+             caption = "Table 2: Summary of Gene Set Enrichment Analysis Results for MDO After Filtering",
+             align = 'c', 
+             col.names = c("Category", "Number of Gene Sets"))
+```
+
+![image](https://github.com/user-attachments/assets/d2c96f98-8749-47d6-9a03-2534127f3acd)
+
+
+To Visualize Top Regulated Genes:
+
+```{r}
+knitr::kable(gost_up_filtered[1:10, c("term_size", "term_name")], 
+      row.names = FALSE, 
+      caption = "**Table 3: Top significant gene sets for upregulated genes for the MDO Group**")
+```
+![image](https://github.com/user-attachments/assets/c46d86e4-75ce-4759-95a1-acead4c01e70)
+```{r}
+knitr::kable(gost_all_filtered[1:10, c("term_size", "term_name")], 
+      row.names = FALSE, 
+      caption = "**Table 5: Top significant gene sets for all genes for the MDO Group**")
+```
+![image](https://github.com/user-attachments/assets/c8f12141-2ee4-4f35-a517-ed79f7035d6a)
+
+Likewise for the PDO so it will not be repeated here. 
+
+### Interpretation
+
+#### 1. Do the over-representation results support conclusions or mechanism discussed in the original paper?
+
+The Original Paper mentioned that they founds overexpressed genes (TFPI2, IL1B, SAA1, and SAA2) and underexpressed genes (BTG2 and FGFBP1) in metastases. Thus, the ORA results do provide support to some extent:
+
+**Upregulated Genes:** The significant enrichment in terms related to "CD8-positive, alpha-beta T cell activation" and various forms of T cell proliferation (e.g., "alpha-beta T cell proliferation") suggests an active immune response or an immune-related mechanism in the MDO context. The mention of genes like TFPI2 and IL1B, which are known for their roles in inflammation and immune responses, correlates well with these enriched immune-related pathways. TFPI2 is known for its anti-inflammatory properties, while IL1B is a critical cytokine in the immune response.
+
+The presence of pathways such as "amyloid-beta clearance" might indicate additional cellular functions that are upregulated in metastases, possibly related to cellular stress responses or other neuroinflammatory processes.
+
+**Downregulated Genes:** The downregulation of pathways like "regulation of DNA repair" and "regulation of MAP kinase activity" might reflect changes in cell cycle control and DNA damage response, supporting the downregulation of genes like BTG2 which is known for its role in cell cycle regulation and tumor suppression. The "regulation of cellular response to stress" and "regulation of cell cycle G1/S phase transition" being affected aligns with the downregulation of FGFBP1, a gene implicated in cell proliferation and extracellular matrix interaction during cancer progression.
+
+#### 2. Can you find evidence, i.e. publications, to support some of the results that you see. How does this evidence support your results.
+
+Studies have shown that CD8+ T cells play a crucial role in the immune surveillance of tumors and can be activated in response to tumor antigens[@GattiMays2021real]. The enrichment of T cell activation pathways suggests a possible immune evasion mechanism or a heightened immune response in the metastatic niche that could be related to the overexpression of inflammatory genes like IL1B. 
+
+Research indicates that disruptions in DNA repair mechanisms are a hallmark of many cancers, leading to genomic instability and tumor progression [@hamidi2018every]. The downregulation of these pathways in MDOs might reflect a compromised DNA repair capacity typical of more aggressive or advanced-stage cancers, supporting the observed downregulation of BTG2. 
+
+The MAP kinase pathway is integral to cell growth and differentiation signals. Its dysregulation is linked to various cancers (Source: Cancer Discovery, 2015, 5(7), 730–743. DOI: 10.1158/2159-8290.CD-14-0736). The downregulation of this pathway could indicate a disruption in these signaling processes, consistent with the cancer progression and metastatic behavior noted in the study. 
