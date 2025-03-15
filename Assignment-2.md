@@ -1,4 +1,10 @@
 # Assignment 2 - Differential Gene expression and Preliminary ORA
+## Table of Contents
+- [Data Import](#data-import)
+- [Load Normalized Data](#load-normalized-data)
+- [Differential Gene Expression](#differential-gene-expression)
+- [Thresholded over-representation analysis](#thresholded-over-representation-analysis)
+- [Interpretation](#interpretation)
 
 ## Data Import
 Before the import  begins, these are the R packages that I used for this assesment: 
