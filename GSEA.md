@@ -7,6 +7,10 @@ To perform a GSEA preranked analysis for the [mesenchymal vs immuno rank file](h
 * minimum geneset size of 15
 * gene set permutation
 
+## GSEA
+### Setup
+
+
 ## Homework Questions
 ### 1. Explain the reasons for using each of the above parameters.
 
