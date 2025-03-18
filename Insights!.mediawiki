@@ -1,9 +1,0 @@
-====Insight Title====
- 
-<context... >
-;<insight>
-:<date>
- 
-[[Category:Insights!]] 
-
-{{CC-BY}}
