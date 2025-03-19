@@ -36,7 +36,7 @@ Run GSEA using the following parameters:
  *  FDR: 0.000
 #### How many genes in its leading edge?
 145
-* What is the top gene associated with this geneset.
+#### What is the top gene associated with this geneset.
 [FBN1](https://ensembl.org/Search/Results?q=FBN1)
 
 ![image](https://github.com/user-attachments/assets/fa380196-d0b1-463c-bfa7-691f96252c05)
@@ -52,7 +52,7 @@ Run GSEA using the following parameters:
  *  FDR: 0.000
 #### How many genes in its leading edge?
 79
-* What is the top gene associated with this geneset.
+#### What is the top gene associated with this geneset.
 [PROCR](https://ensembl.org/Search/Results?q=PROCR)
 
 ![image](https://github.com/user-attachments/assets/62f0ead8-4e28-40c2-9af9-b4f6cc26353b)
