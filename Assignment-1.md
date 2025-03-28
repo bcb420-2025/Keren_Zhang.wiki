@@ -8,6 +8,17 @@
 - [Data Normalization](#data-normalization)
 - [Discussion](#discussion)
 
+### Goal
+Setting up account and Docker for future tasks.
+
+### Time
+Date: January 10, 2024 
+
+Estimated Time: 2 hour 
+
+Time Taken: 3.5 hours 
+
+
 ## Data Selection 
 ### Selection Criteria
 * Must be RNASeq data
