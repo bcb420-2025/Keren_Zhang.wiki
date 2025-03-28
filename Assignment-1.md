@@ -12,11 +12,11 @@
 Setting up account and Docker for future tasks.
 
 ### Time
-Date: January 10, 2025 
+Date: Feb 7th -Feb 11th, 2025 
 
-Estimated Time: 2 hour 
+Estimated Time: 20 hour 
 
-Time Taken: 3.5 hours 
+Time Taken: 35 hours 
 
 
 ## Data Selection 
