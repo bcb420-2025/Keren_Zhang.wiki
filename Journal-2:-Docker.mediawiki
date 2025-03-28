@@ -1,4 +1,10 @@
+== Time ==
 Date: Jan 7th - Jan 10th, 2025
+
+Estimated Time: 1h
+
+Actual Time: 2h
+
 == Installation ==
 The latest version of Docker is downloaded from [https://www.docker.com/products/docker-desktop/] on <code> Jan 7th </code>
 * I have an <code>AMD64 Windows</code> computer
