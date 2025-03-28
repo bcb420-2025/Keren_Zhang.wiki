@@ -1,5 +1,10 @@
-== Tasks == 
-Date: Jan 7th, 2025
+== Time== 
+
+Date: January 10, 2025 
+
+Estimated Time: 2 hour 
+
+Time Taken: 3.5 hours 
 ==== Instructions ====
 # Submit issue in the Student Wiki repo - issues. with your github name ( You will not be able to do the following until you have been added to the bcb420 repository so please do not submit your issue last minute )
 # Set up your Student Wiki Page in the repo that you get added to.
