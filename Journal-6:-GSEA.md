@@ -7,6 +7,13 @@ To perform a GSEA preranked analysis for the [mesenchymal vs immuno rank file](h
 * minimum geneset size of 15
 * gene set permutation
 
+### Time
+Date: March 18th, 2025
+
+Estimated Time: 1 hour
+
+Time Taken: 2.5 hours
+
 ## GSEA
 ### Setup
 Downloaded the GSEA software from the [GSEA website](https://www.gsea-msigdb.org/gsea/downloads.jsp)
