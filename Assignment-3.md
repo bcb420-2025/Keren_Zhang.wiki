@@ -11,7 +11,7 @@ Inside the software, EnrichmentMap has to be installed form the Cytoscape Appsto
 
 ![image](https://github.com/user-attachments/assets/bff0b9e3-9296-4bbf-9c02-e97b006535b1)
 
-![image](https://github.com/user-attachments/assets/80b8a015-9136-4bc9-a14c-c0c863f52ef7)
+![image](https://github.com/user-attachments/assets/a9250c80-6630-4162-99e2-c90905b4f479)
 
 AutoAnnotate:
 
