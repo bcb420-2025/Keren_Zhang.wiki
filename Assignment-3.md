@@ -272,3 +272,27 @@ AutoAnnotate:
 ![image](https://github.com/user-attachments/assets/58b9452f-e78b-4789-842c-3b3129547278)
 
 ![image](https://github.com/user-attachments/assets/b5fc168f-4558-46ab-829a-aeb3d2249998)
+The enrichment map was created using the following thresholds:\
+(note that the enrichment, annotation, and rank files are automatically captured
+from the GSEA results folder)
+
+-   Enrichment Pos:
+    ['gsea_report_for_na_pos_1743500855381.tsv'](https://github.com/bcb420-2025/Keren_Zhang/blob/main/A3/gsea_report_for_na_pos_1743500855381.tsv)
+
+-   Enrichment Neg:
+    ['gsea_report_for_na_neg_1743500855381.tsv'](https://github.com/bcb420-2025/Keren_Zhang/blob/main/A3/gsea_report_for_na_neg_1743500855381.tsv)
+
+-   GMT:
+    ['Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_01_2025_symbol.gmt'](https://github.com/bcb420-2025/Keren_Zhang/blob/main/A3/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_01_2025_symbol.gmt)
+
+-   Expressions:
+    ['Tumour_vs_PDO.rnk'](https://github.com/bcb420-2025/Keren_Zhang/blob/main/A3/Tumour_vs_PDO.rnk)
+
+-   FDR q-value cutoff 0.1
+
+-   p-value cutoff 0.05
+
+-   gene-set similarity filtering cutoff 0.375 (with default metric:
+    Jaccard+Overlap combined)
+
+The enrichment map shows `321` nodes and `1170` edges.
