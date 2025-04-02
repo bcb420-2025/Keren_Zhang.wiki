@@ -154,7 +154,27 @@ PDO_output[, "rank"] <- -log(PDO_output$PValue, base = 10) * sign(PDO_output$log
 PDO_output <- PDO_output[order(PDO_output$rank), ]
 
 ```
-##GSEA
+## Non-thresholded Gene set Enrichment Analysis
+
+In Assignment 2, we utilized thresholded over-representation analysis (ORA) to
+explore the LUAD dataset. However, ORA has notable limitations. Firstly, the
+choice of threshold is subjective, leading to variability in results depending
+on the threshold set. Different thresholds can significantly alter the analysis
+outcome, making the selection process somewhat arbitrary. Secondly, ORA has a
+tendency to overlook subtler signals within the data. This occurs because the
+method excludes data points that do not meet the predefined threshold,
+potentially missing important but less pronounced trends or patterns.
+
+To address these drawbacks, for this assignment, the Gene Set Enrichment
+Analysis (GSEA) will be performed. GSEA offers a more nuanced approach by
+analyzing data without the need for arbitrary threshold settings. This method
+allows for the inclusion of all gene sets in the analysis, enhancing our ability
+to detect both strong and weak signals across the dataset. Through GSEA, we aim
+to gain a comprehensive understanding of the enrichment patterns within our
+data, ensuring that no significant patterns are overlooked due to thresholding
+constraints.
+
+## GSEA
 There are two important steps for the GSEA analysis. Firstly, a rank file should
 be created, which serves as the foundation for the analysis:
 
