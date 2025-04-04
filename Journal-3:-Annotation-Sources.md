@@ -1,5 +1,11 @@
 # The Cancer Genome Atlas (TCGA)
 
+### Time
+Date: Feb 20th -Feb 24th, 2025 
+
+Estimated Time: 10 hour 
+
+Time Taken: 7 hours 
 
 ### 1. What sort of data is it? What sort of information does it offer?
 TCGA provides comprehensive genomic profiles across many types of data for each of over 11,000 tumors from 33 of the most prevalent forms of cancer. Each step in the characterization pipeline generated numerous data points, such as:
