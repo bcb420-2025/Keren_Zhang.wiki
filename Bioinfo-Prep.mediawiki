@@ -1,4 +1,12 @@
 __TOC__
+
+=== Time === 
+
+Date: January 10, 2025 
+
+Estimated Time: 3 hour 
+
+Time Taken: 3.5 hours 
 = Chapter 1: Student Wiki =
 == Task 1 ==
 === 1.1 Access the Student Wiki===
