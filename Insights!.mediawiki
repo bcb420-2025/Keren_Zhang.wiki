@@ -1,0 +1,8 @@
+== A2 Data Loading==
+While developing Assignment 2 (A2) on my local Docker environment, I observed that all variables from Assignment 1 (A1) were still present in the environment, which facilitated the local execution of the assignment. Unfortunately, I overlooked uploading the essential data file to my repository before submission. This oversight led to an error when TAs reviewed the assignment, as the required data file was missing in the repository.
+==Docker==
+Sometimes I forget to close Docker on my computer and it is left running for days. This causes problems for the next time I try to open rstudio with Docker. The program either crashes or my computer freezes. 
+
+[[Category:Insights!]] 
+
+{{CC-BY}}
