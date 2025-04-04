@@ -19,9 +19,9 @@ Time Taken: 35 hours
 
 In their 2024 study, Liu and colleagues focused on a type of lung cancer called
 lung adenocarcinoma (LUAD), which is one of the most common and deadliest forms
-of cancer globally[@zappa2016non]. Even after doctors surgically remove the
+of cancer globally. Even after doctors surgically remove the
 tumor, this cancer often spreads to other parts of the body in about half of the
-patientsr[@liu2024modeling]. To better understand and find ways to treat this
+patients. To better understand and find ways to treat this
 spread, called metastasis, they developed a new experimental model using
 patient-derived organoids (PDOs). PDOs are three-dimensional cell cultures taken
 from patients' tumors that act like the actual biological environment of lung
