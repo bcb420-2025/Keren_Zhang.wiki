@@ -5,6 +5,13 @@
 - [Thresholded over-representation analysis](#thresholded-over-representation-analysis)
 - [Interpretation](#interpretation)
 
+### Time
+Date: March 3, 2025 - March 10, 2025
+
+Estimated Time: 25 hour 
+
+Time Taken: 30 hours 
+
 ## Data Import
 Before the import  begins, these are the R packages that I used for this assesment: 
 
