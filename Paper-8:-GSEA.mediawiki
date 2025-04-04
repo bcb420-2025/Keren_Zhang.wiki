@@ -1,0 +1,45 @@
+== Gene Set Enrichment Analysis: A Knowledge-Based Approach for Interpreting Genome-Wide Expression Profiles ==
+
+=== Introduction ===
+* '''Authors''': Aravind Subramanian, Pablo Tamayo, Vamsi K. Mootha, and others.
+* '''Institutions''': Broad Institute of MIT and Harvard, Duke University, and more.
+* '''Contribution Date''': August 2, 2005.
+* '''Publication''': Proceedings of the National Academy of Sciences (PNAS), October 25, 2005.
+* '''Overview''': Gene Set Enrichment Analysis (GSEA) is introduced as a method for interpreting large-scale gene expression data by focusing on predefined gene sets that share common biological functions, chromosomal locations, or regulation.
+
+=== Challenges in Genomic Data Analysis ===
+* Gene expression analysis with DNA microarrays is routine but interpreting the vast amount of data remains challenging.
+* Traditional analyses focus on individual genes, which may overlook broader biological pathways involved.
+
+=== GSEA Methodology ===
+* GSEA analyzes gene expression data by evaluating predefined gene sets rather than individual genes.
+* It determines if genes within a set are randomly distributed across the ranked list of genes in an experiment or are primarily found at the top or bottom, indicating correlation with the phenotype under study.
+
+==== Key Steps in GSEA ====
+# '''Enrichment Score (ES) Calculation''': ES reflects the degree to which a gene set is overrepresented at the extremes (top or bottom) of the entire ranked list of genes.
+# '''Significance Estimation of ES''': Uses an empirical phenotype-based permutation test to maintain the complex correlation structure of the gene expression data.
+# '''Adjustment for Multiple Hypothesis Testing''': The significance level of ES is adjusted by normalizing for the size of the gene set and computing a False Discovery Rate (FDR).
+
+=== Development and Implementation ===
+* GSEA was substantially revised and generalized from its preliminary versions for broader applicability.
+* Implemented in a software tool called GSEA-P, which is freely available along with an initial gene set database (Molecular Signature Database - MSigDB).
+
+=== Applications and Results ===
+* GSEA has been applied to various data sets, including studies on diabetes, cancer, and other diseases.
+* It has shown the ability to detect subtle enrichment signals that are often missed by single-gene analysis methods.
+
+=== GSEA Software and Database ===
+* The GSEA-P software provides a platform-independent desktop application and other tools for researchers.
+* MSigDB contains over 1,300 predefined gene sets and is continuously updated.
+
+=== Significance and Impact ===
+* GSEA allows for a more nuanced interpretation of gene expression data by focusing on gene sets and biological pathways.
+* This approach helps link broad biological insights to specific genomic data, facilitating a deeper understanding of the underlying mechanisms in various conditions.
+
+=== Conclusion ===
+* GSEA represents a significant advancement in the field of bioinformatics, providing a robust method for interpreting complex genomic data and identifying biologically meaningful patterns.
+
+=== External Links ===
+* [https://www.pnas.org/content/102/43/15545 Full Publication in PNAS]
+* [https://software.broadinstitute.org/gsea/index.jsp GSEA Software]
+* [https://www.gsea-msigdb.org/gsea/msigdb/index.jsp Molecular Signature Database (MSigDB)]
